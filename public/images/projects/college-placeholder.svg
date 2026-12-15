@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#070d1d"/>
+  <rect x="85" y="65" width="630" height="320" rx="22" fill="#0d1730" stroke="#8b5cf6" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="125" y="105" width="150" height="240" rx="14" fill="#101d3b"/>
+  <rect x="300" y="105" width="175" height="108" rx="14" fill="#13254a" stroke="#38bdf8" stroke-opacity="0.3"/>
+  <rect x="495" y="105" width="175" height="108" rx="14" fill="#172047" stroke="#a855f7" stroke-opacity="0.3"/>
+  <rect x="300" y="237" width="370" height="108" rx="14" fill="#101d3b"/>
+  <text x="400" y="420" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="14">College Management System (Preview Illustration)</text>
+</svg>

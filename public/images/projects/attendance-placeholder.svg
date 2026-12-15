@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#070d1d"/>
+  <rect x="85" y="65" width="630" height="320" rx="22" fill="#0d1730" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="125" y="105" width="550" height="44" rx="10" fill="#112144"/>
+  <rect x="125" y="172" width="380" height="24" rx="8" fill="#1e293b"/>
+  <rect x="125" y="218" width="420" height="24" rx="8" fill="#1e293b"/>
+  <rect x="125" y="264" width="340" height="24" rx="8" fill="#1e293b"/>
+  <path d="M605 184l14 14 28-28M605 230l14 14 28-28M605 276l14 14 28-28" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="420" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="14">Attendance Management System (Preview Illustration)</text>
+</svg>
