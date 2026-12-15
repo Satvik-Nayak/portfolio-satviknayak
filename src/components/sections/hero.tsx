@@ -1,6 +1,6 @@
 "use client";
 
-import { publicAsset } from "@/lib/hosting";
+import { isGitHubPages, publicAsset } from "@/lib/hosting";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -117,7 +117,7 @@ export function HeroSection() {
               className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 backdrop-blur transition hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100"
             >
               <Download className="h-4 w-4 text-cyan-500" />
-              <span>Download Resume</span>
+              <span>{isGitHubPages ? "View Resume" : "Download Resume"}</span>
             </Link>
 
             <Link

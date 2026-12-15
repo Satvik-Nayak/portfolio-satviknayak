@@ -1,6 +1,6 @@
 "use client";
 
-import { publicAsset } from "@/lib/hosting";
+import { isGitHubPages, publicAsset } from "@/lib/hosting";
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -111,11 +111,7 @@ export function ExperienceSection() {
                 Workshops &amp; Professional Learning
               </h3>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Technical workshops and structured learning tracks (certificate images, issuing bodies, and dates configurable in{" "}
-                <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">
-                  src/config/experience.ts
-                </code>
-                ).
+                Technical workshops and structured learning tracks.
               </p>
             </div>
           </div>
@@ -130,14 +126,16 @@ export function ExperienceSection() {
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
                 className="glass-card flex flex-col overflow-hidden rounded-2xl"
               >
-                <div className="relative aspect-[16/10] w-full bg-slate-900">
-                  <Image
-                    src={publicAsset(item.certificateImagePlaceholder)}
-                    alt={`${item.title} certificate placeholder`}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+                {!isGitHubPages && (
+                  <div className="relative aspect-[16/10] w-full bg-slate-900">
+                    <Image
+                      src={publicAsset(item.certificateImagePlaceholder)}
+                      alt={`${item.title} certificate placeholder`}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                )}
                 <div className="flex flex-1 flex-col p-5">
                   <Badge variant="cyan" className="w-fit">
                     {item.category}
@@ -148,10 +146,12 @@ export function ExperienceSection() {
                   <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
                     {item.notes}
                   </p>
-                  <div className="mt-auto space-y-1 border-t border-slate-200/80 pt-3 font-mono text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                    <p>Issuer: {item.issuingOrganizationPlaceholder}</p>
-                    <p>Date: {item.datePlaceholder}</p>
-                  </div>
+                  {!isGitHubPages && (
+                    <div className="mt-auto space-y-1 border-t border-slate-200/80 pt-3 font-mono text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                      <p>Issuer: {item.issuingOrganizationPlaceholder}</p>
+                      <p>Date: {item.datePlaceholder}</p>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}
