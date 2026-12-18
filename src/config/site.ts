@@ -33,9 +33,9 @@ export const siteConfig = {
   resumePdfPath: "/resume/Satvik_Nayak_Resume.pdf",
   hero: {
     greeting: "Hello, I'm",
-    tagline: "Turning Ideas into Intelligent Digital Solutions.",
+    tagline: "Websites for local businesses and software for the work behind them.",
     description:
-      "I'm a Computer Science Engineer and technology entrepreneur passionate about software development, artificial intelligence, web technologies and innovative IT solutions. I enjoy building practical digital experiences that solve real-world problems.",
+      "I’m a software developer based in Ankola and the founder of SN Tech Solutions. My portfolio includes client websites, full-stack projects, and notes on what I built.",
     typingRoles: [
       "Software Developer",
       "Computer Science Engineer",

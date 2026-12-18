@@ -2,8 +2,7 @@
 
 import { isGitHubPages, publicAsset } from "@/lib/hosting";
 import React from "react";
-import Link from "next/link";
-import { Download, Eye, FileText, Printer } from "lucide-react";
+import { Download, FileText, Printer } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { skillCategories } from "@/config/skills";
 import { projects } from "@/config/projects";
@@ -20,20 +19,13 @@ export function ResumeSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="08 / ATS Digital Resume"
-            title="Curriculum Vitae & Candidate Summary"
+            eyebrow="Satvik Nayak"
+            title="Résumé"
             description="View or print my résumé for Software Engineer and Graduate Engineer Trainee roles."
             className="mb-6"
           />
 
           <div className="no-print mb-10 flex flex-wrap gap-2.5">
-            <Link
-              href="/resume"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-xs font-semibold transition hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-900/80"
-            >
-              <Eye className="h-4 w-4 text-cyan-500" />
-              <span>View Resume</span>
-            </Link>
             {!isGitHubPages && (
               <a
                 href={publicAsset(siteConfig.resumePdfPath)}

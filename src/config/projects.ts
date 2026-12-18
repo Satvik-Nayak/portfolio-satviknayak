@@ -31,7 +31,7 @@ export const projects: ProjectItem[] = [
     category: "Artificial Intelligence / Full-Stack Development",
     filterTags: ["AI", "Full-Stack", "Web"],
     description:
-      "FlexiFit is an AI-powered fitness application designed to deliver intelligent, personalized and interactive fitness experiences by combining modern web technologies with artificial intelligence.",
+      "I built FlexiFit to explore how a workout app could suggest a plan and guide someone through it by voice.",
     techStack: [
       "React.js",
       "Python",
@@ -92,7 +92,7 @@ export const projects: ProjectItem[] = [
     category: "Software Development / Database Management",
     filterTags: ["Software", "Database", "Web"],
     description:
-      "A software solution designed to simplify attendance recording, management and reporting through a centralized digital system.",
+      "I built a PHP and MySQL app that keeps daily attendance, student records, and reports in one place.",
     techStack: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript"],
     highlights: [
       "Digital attendance management",
@@ -136,7 +136,7 @@ export const projects: ProjectItem[] = [
     category: "Full-Stack Development",
     filterTags: ["Full-Stack", "Database", "Web"],
     description:
-      "A centralized digital management system designed to streamline academic and administrative operations within educational institutions.",
+      "This project brings student records and academic workflows together in a role-based web app.",
     techStack: ["React.js", "Node.js", "JavaScript", "MySQL", "HTML5", "CSS3"],
     highlights: [
       "Student information management",
@@ -181,7 +181,7 @@ export const projects: ProjectItem[] = [
     category: "Business Website / Digital Solutions",
     filterTags: ["Business", "Web", "Full-Stack"],
     description:
-      "Official business website showcasing SN Tech Solutions' technology services, company branding, customer engagement, and digital presence across software, IT infrastructure, and security systems.",
+      "I built the SN Tech Solutions site to explain our web, networking and CCTV services and give customers a direct way to get in touch.",
     techStack: ["HTML5", "CSS3", "JavaScript", "Responsive Web Design"],
     highlights: [
       "Technology service catalog presentation",

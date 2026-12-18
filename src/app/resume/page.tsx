@@ -16,7 +16,7 @@ export default function ResumePage() {
   return (
     <>
       <Navbar />
-      <main className="pt-20">
+      <main id="main-content" className="pt-4">
         <div className="no-print mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
           <Link
             href="/"

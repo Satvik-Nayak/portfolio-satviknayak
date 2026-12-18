@@ -24,10 +24,10 @@ export function SectionHeading({
         className
       )}
     >
-      <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+      <span className="folio-section-label text-xs">
         {eyebrow}
       </span>
-      <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.65rem]">
+      <h2 className="folio-section-title mt-3 text-4xl sm:text-5xl lg:text-6xl">
         {title}
       </h2>
       {description ? (

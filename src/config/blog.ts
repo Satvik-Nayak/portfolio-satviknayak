@@ -13,10 +13,10 @@ export interface BlogArticle {
 export const blogArticles: BlogArticle[] = [
   {
     slug: "integrating-ai-apis-in-modern-web-apps",
-    title: "Designing Practical AI-Powered Web Applications with Gemini & Voice APIs",
+    title: "What went into voice guidance for FlexiFit",
     category: "AI & Full-Stack",
     summary:
-      "Architectural notes from building FlexiFit—combining React.js, reactive backends, authentication, and conversational AI responsibly.",
+      "How FlexiFit brings together workout recommendations, voice interaction and a user’s saved plans.",
     isEditableDraft: true,
     sections: [
       {
@@ -31,10 +31,10 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "bridging-software-and-it-infrastructure",
-    title: "Lessons from Running SN Tech Solutions Alongside a CSE Degree",
+    title: "What I ask before starting a client project",
     category: "Entrepreneurship",
     summary:
-      "How coordinating real-world client deployments across web development, networking, and security systems sharpens software engineering discipline.",
+      "The questions are similar whether I’m planning a website, a network or a CCTV installation. Someone has to use and maintain it after launch.",
     isEditableDraft: true,
     sections: [
       {
