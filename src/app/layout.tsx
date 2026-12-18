@@ -133,7 +133,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-[#f8fafc] text-slate-900 transition-colors duration-300 dark:bg-[#05070e] dark:text-slate-100">
+      <body className="min-h-screen transition-colors duration-300">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
