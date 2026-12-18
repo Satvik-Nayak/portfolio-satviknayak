@@ -53,7 +53,7 @@ export default async function ProjectDetailPage({
   return (
     <>
       <Navbar />
-      <main id="main-content" className="mx-auto max-w-5xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-5xl px-4 pb-24 pt-28 sm:px-6 lg:px-8">
         <Link
           href="/#projects"
           className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-600 hover:underline dark:text-cyan-400"
@@ -64,7 +64,7 @@ export default async function ProjectDetailPage({
 
         <div className="mt-6">
           <Badge variant="cyan">{project.category}</Badge>
-          <h1 className="folio-section-title mt-3 text-4xl sm:text-6xl">
+          <h1 className="mt-3 font-display text-3xl font-bold sm:text-5xl">
             {project.title}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -82,7 +82,12 @@ export default async function ProjectDetailPage({
                 <Github className="h-4 w-4" />
                 View Source on GitHub
               </a>
-            ) : null}
+            ) : (
+              <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                <Github className="h-4 w-4" />
+                GitHub Repo Link Configurable in src/config/projects.ts
+              </span>
+            )}
 
             {project.liveDemoUrl ? (
               <a
@@ -94,7 +99,12 @@ export default async function ProjectDetailPage({
                 <ExternalLink className="h-4 w-4" />
                 Open Live Website
               </a>
-            ) : null}
+            ) : (
+              <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                <ExternalLink className="h-4 w-4" />
+                Live Demo Link Configurable in src/config/projects.ts
+              </span>
+            )}
           </div>
         </div>
 
@@ -136,7 +146,7 @@ export default async function ProjectDetailPage({
             <div className="grid gap-6 md:grid-cols-2">
               <section className="glass-card rounded-3xl p-7">
                 <h2 className="font-display text-xl font-bold text-rose-500 dark:text-rose-400">
-                  The problem
+                  Problem Statement
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {project.caseStudy.problemStatement}
@@ -146,7 +156,7 @@ export default async function ProjectDetailPage({
               <section className="glass-card rounded-3xl p-7">
                 <h2 className="flex items-center gap-2 font-display text-xl font-bold text-emerald-600 dark:text-emerald-400">
                   <Lightbulb className="h-5 w-5" />
-                  What I built
+                  Solution Overview
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {project.caseStudy.solution}
@@ -155,7 +165,7 @@ export default async function ProjectDetailPage({
             </div>
 
             <section className="glass-card rounded-3xl p-7">
-              <h2 className="font-display text-xl font-bold">How it works</h2>
+              <h2 className="font-display text-xl font-bold">Architecture Overview</h2>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
                 {project.caseStudy.architecture.map((layer) => (
                   <li key={layer} className="flex items-start gap-2.5">

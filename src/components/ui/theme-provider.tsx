@@ -10,34 +10,27 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
+  theme: "dark",
   toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("sn-portfolio-theme");
-      if (saved === "dark") {
-        setTheme("dark");
-        document.documentElement.classList.add("dark");
-      }
-    } catch {
-      // The default theme is available even when storage is blocked.
-    }
+    const saved = window.localStorage.getItem("sn-portfolio-theme");
+    const initial: Theme = saved === "light" ? "light" : "dark";
+    setTheme(initial);
+    document.documentElement.classList.toggle("dark", initial === "dark");
   }, []);
 
   const toggleTheme = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.classList.toggle("dark", next === "dark");
-    try {
+    setTheme((prev) => {
+      const next: Theme = prev === "dark" ? "light" : "dark";
       window.localStorage.setItem("sn-portfolio-theme", next);
-    } catch {
-      // The theme still changes for the current page.
-    }
+      document.documentElement.classList.toggle("dark", next === "dark");
+      return next;
+    });
   };
 
   return (

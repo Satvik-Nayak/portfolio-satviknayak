@@ -1,21 +1,39 @@
 import type { Metadata } from "next";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import "./folio.css";
 import { isGitHubPages } from "@/lib/hosting";
 import { siteConfig } from "@/config/site";
 import { companyProfile } from "@/config/services";
 import { ThemeProvider } from "@/components/ui/theme-provider";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://satviknayak.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteConfig.name} | Developer & Founder of SN Tech Solutions`,
+    default: `${siteConfig.name} | Software Developer, CSE Engineer & Founder of SN Tech Solutions`,
     template: `%s | ${siteConfig.name}`,
   },
   description:
-    "Satvik Nayak is a software developer in Ankola and the founder of SN Tech Solutions. Explore his client websites, software projects, and résumé.",
+    "Portfolio of Satvik Nayak — Computer Science Engineer (2026), Software Developer, AI enthusiast, and Founder & CEO of SN Tech Solutions. Open to Software Engineer & Graduate Engineer Trainee roles in Bengaluru and Remote.",
   keywords: [
     "Satvik Nayak",
     "Satvik Nayak Ankola",
@@ -112,9 +130,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen">
+      <body className="min-h-screen bg-[#f8fafc] text-slate-900 transition-colors duration-300 dark:bg-[#05070e] dark:text-slate-100">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

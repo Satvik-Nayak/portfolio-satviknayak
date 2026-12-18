@@ -124,9 +124,9 @@ export function ContactSection() {
       <section id="contact" className="relative py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Contact"
+            eyebrow="10 / Contact"
             title="Get in touch"
-            description="I’m open to software roles and website projects. Tell me a little about the role or what you need built."
+            description="I’m open to software roles and website enquiries. Tell me about the role or the project you have in mind."
           />
 
           <div className="grid gap-8 lg:grid-cols-12">
@@ -137,15 +137,15 @@ export function ContactSection() {
                 <div className="mt-1.5 flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="flex items-center gap-2.5 text-sm font-semibold hover:text-[var(--folio-accent)]"
+                    className="flex items-center gap-2.5 text-sm font-semibold hover:text-cyan-500"
                   >
-                    <Mail className="h-4 w-4 text-[var(--folio-accent)]" />
+                    <Mail className="h-4 w-4 text-cyan-500" />
                     <span>{siteConfig.email}</span>
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium transition hover:border-[var(--folio-accent)] dark:border-slate-700"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium transition hover:border-cyan-500 dark:border-slate-700"
                   >
                     {copiedEmail ? (
                       <>
@@ -166,9 +166,9 @@ export function ContactSection() {
                 <p className="font-mono text-xs text-slate-500 dark:text-slate-400">Phone</p>
                 <a
                   href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-                  className="mt-1.5 flex items-center gap-2.5 text-sm font-semibold hover:text-[var(--folio-accent)]"
+                  className="mt-1.5 flex items-center gap-2.5 text-sm font-semibold hover:text-cyan-500"
                 >
-                  <Phone className="h-4 w-4 text-[var(--folio-accent)]" />
+                  <Phone className="h-4 w-4 text-cyan-500" />
                   <span>{siteConfig.phone}</span>
                 </a>
               </div>
@@ -176,7 +176,7 @@ export function ContactSection() {
               <div className="glass-card rounded-2xl p-5">
                 <p className="font-mono text-xs text-slate-500 dark:text-slate-400">Location</p>
                 <p className="mt-1.5 flex items-center gap-2.5 text-sm font-semibold">
-                  <MapPin className="h-4 w-4 text-[var(--folio-accent)]" />
+                  <MapPin className="h-4 w-4 text-cyan-500" />
                   <span>Ankola, Karnataka, India</span>
                 </p>
               </div>
@@ -190,18 +190,18 @@ export function ContactSection() {
                     href={siteConfig.links.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold transition hover:border-[var(--folio-accent)] dark:border-slate-700"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold transition hover:border-cyan-500 dark:border-slate-700"
                   >
-                    <Linkedin className="h-4 w-4 text-[var(--folio-accent)]" />
+                    <Linkedin className="h-4 w-4 text-cyan-500" />
                     LinkedIn
                   </a>
                   <a
                     href={siteConfig.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold transition hover:border-[var(--folio-accent)] dark:border-slate-700"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold transition hover:border-cyan-500 dark:border-slate-700"
                   >
-                    <Github className="h-4 w-4 text-[var(--folio-accent)]" />
+                    <Github className="h-4 w-4 text-cyan-500" />
                     GitHub
                   </a>
                   <a
@@ -358,7 +358,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--folio-accent)] px-6 py-3 text-sm font-semibold text-[var(--folio-on-accent)] transition hover:opacity-95 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:opacity-95 disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>
@@ -377,6 +377,17 @@ export function ContactSection() {
         </div>
       </section>
 
+      {/* Floating WhatsApp Contact Button */}
+      <a
+        href={siteConfig.links.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Satvik Nayak on WhatsApp"
+        className="no-print fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-3 text-xs font-bold text-white shadow-xl shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+      >
+        <MessageCircle className="h-4 w-4" />
+        <span className="hidden sm:inline">WhatsApp</span>
+      </a>
     </>
   );
 }

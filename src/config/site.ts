@@ -33,25 +33,22 @@ export const siteConfig = {
   resumePdfPath: "/resume/Satvik_Nayak_Resume.pdf",
   hero: {
     greeting: "Hello, I'm",
-    tagline: "Websites for local businesses and software for the work behind them.",
+    tagline: "I build websites and software from Ankola.",
     description:
-      "I’m a software developer based in Ankola and the founder of SN Tech Solutions. My portfolio includes client websites, full-stack projects, and notes on what I built.",
+      "I run SN Tech Solutions and build websites for local businesses. My software projects include FlexiFit, a voice-guided fitness app, and a tool for recording student attendance.",
     typingRoles: [
       "Software Developer",
       "Computer Science Engineer",
-      "Full-Stack Development Enthusiast",
-      "AI & Technology Enthusiast",
       "Founder of SN Tech Solutions",
-      "Technology Entrepreneur",
     ],
   },
   about: {
     paragraphs: [
-      "I'm Satvik Nayak, a Computer Science and Engineering graduate from the 2026 batch at Anjuman Institute of Technology and Management, Bhatkal, Karnataka.",
-      "I am passionate about software engineering, full-stack development, artificial intelligence and emerging technologies. I enjoy transforming complex challenges into practical, scalable and user-friendly digital solutions.",
-      "Alongside my engineering journey, I founded SN Tech Solutions in 2023, a technology services business focused on delivering innovative IT solutions, software services, security systems and digital transformation services.",
-      "My goal is to continuously strengthen my technical expertise, contribute to impactful software projects and build technology that creates meaningful value for individuals and businesses.",
-      "I am currently open to Software Engineer, Graduate Engineer Trainee and Software Developer opportunities, particularly in Bengaluru and remote environments.",
+      "I studied Computer Science and Engineering at Anjuman Institute of Technology and Management in Bhatkal and graduated in 2026.",
+      "I like working across the whole application, from what someone sees on screen to how their records are stored and retrieved.",
+      "I started SN Tech Solutions in 2023. I work with clients on websites, networking, and CCTV installations.",
+      "For Divine Stay in Gokarna, I put room rates, booking terms, and a WhatsApp enquiry on the same site so guests can check the details before reaching out.",
+      "I’m open to software development and graduate engineer roles in Bengaluru or remotely.",
     ],
     coreValues: [
       {
@@ -107,6 +104,6 @@ export const siteConfig = {
     },
   ],
   footer: {
-    quote: "Building Technology. Creating Impact.",
+    quote: "Based in Ankola, Karnataka.",
   },
 } as const;
