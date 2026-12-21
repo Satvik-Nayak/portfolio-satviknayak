@@ -9,7 +9,7 @@ import { ResumeSection } from "@/components/sections/resume";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "ATS-friendly digital resume for Satvik Nayak — Software Developer and Information Science Engineering graduate (2026).",
+    "ATS-friendly digital resume for Satvik Nayak — Software Developer and Computer Science Engineering graduate (2026).",
 };
 
 export default function ResumePage() {

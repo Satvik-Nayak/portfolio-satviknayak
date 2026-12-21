@@ -15,7 +15,12 @@ function Bullets({ bullets }: { bullets: readonly string[] }) {
   return entries.length ? <ul>{entries.map((item, i) => <li key={i}>{item}</li>)}</ul> : null;
 }
 function ResumeBlock({ entry, detail }: { entry: TextBlock; detail: string }) {
-  return <div className="ats-entry"><h4>{entry.title}{detail && <> | <span>{detail}</span></>}</h4><Bullets bullets={entry.bullets} /></div>;
+  const linkLine = entry.bullets.find((item) => /^Live (Demo|Site): https?:\/\//.test(item));
+  const links = linkLine?.split(" | ").map((item) => {
+    const match = item.match(/^([^:]+): (https?:\/\/\S+)$/);
+    return match ? { label: match[1], url: match[2] } : null;
+  }).filter((item): item is { label: string; url: string } => item !== null);
+  return <div className="ats-entry"><h4>{entry.title}{detail && <> | <span>{detail}</span></>}</h4><Bullets bullets={entry.bullets.filter((item) => item !== linkLine)} />{links && links.length > 0 && <p className="ats-links">{links.map((item, i) => <React.Fragment key={item.url}>{i > 0 && " | "}<a href={item.url}>{item.label}</a></React.Fragment>)}</p>}</div>;
 }
 function ResumeHeading({ children }: { children: React.ReactNode }) {
   return <h3 className="ats-heading">{children}</h3>;
@@ -23,14 +28,14 @@ function ResumeHeading({ children }: { children: React.ReactNode }) {
 
 export function ResumeDocument({ template }: { template: ResumeTemplate }) {
   const r = resumeConfig;
-  const links = [r.linkedinUrl, r.githubUrl].filter(Boolean);
+  const links = [r.linkedinUrl, r.githubUrl, "https://satvik-nayak.github.io/portfolio-satviknayak/"].filter(Boolean);
   const contact = [r.location, r.phone, r.email].filter(Boolean);
   return (
     <article className={`ats-sheet ats-${template}`} aria-label={`${r.name} resume`}>
       <header className="ats-document-header">
         <h2>{r.name}</h2>
         <p>{contact.join(" | ")}</p>
-        {links.length > 0 && <p className="ats-links">{links.map((url, i) => <React.Fragment key={url}>{i > 0 && " | "}<a href={url}>{url.replace(/^https?:\/\//, "")}</a></React.Fragment>)}</p>}
+        {links.length > 0 && <p className="ats-links">{links.map((url, i) => <React.Fragment key={url}>{i > 0 && " | "}<a href={url}>{url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></React.Fragment>)}</p>}
       </header>
       {r.summary && <section><ResumeHeading>Professional Summary</ResumeHeading><p>{r.summary}</p></section>}
       {r.technicalSkills.length > 0 && <section><ResumeHeading>Technical Skills</ResumeHeading><ul className="ats-skill-list">{r.technicalSkills.map((item, i) => <li key={i}><strong>{item.category}:</strong> {item.details}</li>)}</ul></section>}

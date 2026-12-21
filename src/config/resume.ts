@@ -12,167 +12,129 @@ export type ResumeConfig = {
 export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
 {
   "name": "Satvik Nayak",
-  "location": "Ankola, Karnataka",
+  "location": "Ankola, Karnataka, India",
   "phone": "+91 8431161859",
   "email": "ankolasatvik@gmail.com",
   "linkedinUrl": "https://www.linkedin.com/in/satvikankola/",
   "githubUrl": "https://github.com/Satvik-Nayak/",
   "defaultTemplate": "classic",
-  "summary": "Computer Science Engineering graduate (2026), software developer and founder of SN Tech Solutions with hands-on experience building responsive web applications, database-driven systems and AI-powered products. Completed a 15-week software development internship at Edutainer and Deloitte's Data Analytics Job Simulation. Developed and deployed client websites and FlexiFit, an AI fitness platform. Strong foundation in data structures, algorithms, OOP, DBMS and REST APIs; seeking Software Engineer, Developer or Graduate Engineer Trainee roles in Bengaluru or remote.",
+  "summary": "2026 Computer Science Engineering graduate experienced in full-stack web applications, database-driven systems, and AI-powered products. Completed a 15-week software internship at Edutainer and shipped production client websites (Next.js, TypeScript, Cloudflare) plus FlexiFit, a real-time AI fitness platform. Grounded in DSA, OOP, DBMS, and REST APIs; seeking Software Engineer, Full-Stack/Frontend, or GET roles (Bengaluru / Remote).",
   "technicalSkills": [
     {
-      "category": "Programming Languages",
-      "details": "Java, Python, C, JavaScript, TypeScript, PHP, Kotlin"
+      "category": "Languages",
+      "details": "Java, Python, C, JavaScript, TypeScript, PHP, Kotlin, SQL"
     },
     {
-      "category": "Frontend Development",
-      "details": "HTML5, CSS3, Bootstrap, React.js, Next.js, responsive web design"
+      "category": "Frontend",
+      "details": "React.js, Next.js, HTML5, CSS3, Bootstrap, Responsive Web Design"
     },
     {
-      "category": "Backend & APIs",
-      "details": "Node.js, Python, PHP, Flask, REST APIs, API integration"
+      "category": "Backend, Databases & Auth",
+      "details": "Node.js, Flask, REST APIs, MySQL, MongoDB, SQLite, Convex, Cloudflare D1, Clerk Authentication"
     },
     {
-      "category": "Databases & Authentication",
-      "details": "SQL, MySQL, MongoDB, SQLite, Convex, Clerk Authentication"
-    },
-    {
-      "category": "AI / ML & Computer Vision",
+      "category": "AI / ML & Vision",
       "details": "Google Gemini API, Vapi AI, MediaPipe, OpenCV, TensorFlow, scikit-learn, NumPy, Pandas, RAG"
     },
     {
-      "category": "Mobile Development",
-      "details": "Android Studio, Kotlin, XML layouts, Android emulator"
+      "category": "Cloud, Mobile & Analytics",
+      "details": "Git, GitHub, Cloudflare Pages & Workers, Vercel, GitHub Pages, Android Studio (XML), Tableau, Excel"
     },
     {
-      "category": "Data Analytics",
-      "details": "Microsoft Excel, Pivot Tables, VLOOKUP, Tableau, data cleaning and visualization"
-    },
-    {
-      "category": "Developer Tools & Deployment",
-      "details": "Git, GitHub, VS Code, GitHub Pages, Cloudflare Pages and Workers, Vercel"
-    },
-    {
-      "category": "Core Concepts",
-      "details": "Data Structures & Algorithms, OOP, DBMS, operating systems, computer networks, debugging, problem solving"
-    },
-    {
-      "category": "Additional Learning",
-      "details": "AWS and Google Cloud fundamentals, software architecture, advanced Java"
+      "category": "Core CS & Cloud",
+      "details": "Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks, AWS & GCP Fundamentals"
     }
   ],
   "experienceEntries": [
     {
-      "title": "SN Tech Solutions – Founder & CEO",
-      "dates": "2023 – Present",
-      "bullets": [
-        "Deliver responsive websites and digital solutions for local businesses, translating client requirements into practical implementations and managing project delivery.",
-        "Coordinate IT infrastructure, networking and CCTV/security system projects; manage client communication, technical service requirements and ongoing support."
-      ]
-    },
-    {
-      "title": "Edutainer – Job Ready Software Intern",
+      "title": "Edutainer — Job Ready Software Intern",
       "dates": "Feb 2026 – May 2026",
       "bullets": [
-        "Completed a 15-week hands-on internship covering HTML, CSS, JavaScript, Bootstrap, React, Kotlin and Android Studio.",
-        "Built responsive web assignments, React mini-projects using reusable components and state, and Android interfaces using XML layouts; practiced debugging and problem solving."
+        "Completed a 15-week hands-on internship building responsive web and mobile modules with HTML5, CSS3, JavaScript, Bootstrap, React.js, Kotlin, and Android Studio.",
+        "Engineered reusable React components with state management and Android XML UIs while practicing structured debugging."
       ]
     },
     {
-      "title": "Deloitte Australia – Data Analytics Job Simulation (Forage)",
-      "dates": "July 2026",
+      "title": "SN Tech Solutions — Founder & Full-Stack Web Developer",
+      "dates": "2023 – Present",
       "bullets": [
-        "Completed a virtual job simulation involving data preparation and analysis in Excel, equality classification and an interactive Tableau downtime dashboard.",
-        "Presented insights through data visualization and practiced selecting suitable charts for business questions."
+        "Built and deployed responsive business websites and client enquiry systems, translating business needs into live web apps.",
+        "Managed end-to-end delivery, client communication, site maintenance, and local IT infrastructure/networking projects."
       ]
     }
   ],
   "projectEntries": [
     {
       "title": "FlexiFit – AI-Powered Fitness Coach",
-      "technologies": "React.js, Python, Node.js, Convex, Clerk, Vapi, Gemini, MediaPipe, OpenCV, TensorFlow",
+      "technologies": "React.js, Python, Node.js, Convex, Clerk, Vapi AI, Google Gemini API, MediaPipe, OpenCV, TensorFlow",
       "bullets": [
-        "Built an interactive AI fitness platform with real-time pose tracking, rep counting and exercise form feedback, personalized workout and diet planning, voice interaction and authentication.",
-        "Live demo: https://project-flexit.vercel.app | GitHub: https://github.com/Satvik-Nayak/Flexifit"
+        "Built an interactive AI fitness platform delivering real-time camera pose tracking, rep counting, and exercise form feedback.",
+        "Integrated Gemini and Vapi voice coaching for personalized workout/diet plans with Clerk auth and Convex storage.",
+        "Live Demo: https://project-flexit.vercel.app/ | GitHub: https://github.com/Satvik-Nayak/Flexifit"
       ]
     },
     {
       "title": "Divine Nest Homestay – Booking & Content Management Website",
-      "technologies": "HTML, CSS, JavaScript, Cloudflare Pages, Workers",
+      "technologies": "HTML5, CSS3, JavaScript, Cloudflare Pages, Cloudflare Workers",
       "bullets": [
-        "Developed and deployed a responsive homestay website with 360° virtual tours, property media, travel guide, WhatsApp booking enquiries, and owner/manager tools for room rates, offers and review approvals.",
-        "Live site: https://divine-stay.pages.dev/ | GitHub: https://github.com/Satvik-Nayak/divine-stay"
+        "Developed a responsive homestay website with 360° virtual tours, property media, travel guide, and WhatsApp enquiries.",
+        "Implemented owner/manager workflows via Cloudflare Workers for room rates, seasonal offers, and review approvals.",
+        "Live Site: https://divine-stay.pages.dev/ | GitHub: https://github.com/Satvik-Nayak/divine-stay"
       ]
     },
     {
-      "title": "SN Tech Solutions – Business Website",
-      "technologies": "Next.js, TypeScript, responsive web design",
+      "title": "Developer Portfolio & Authenticated Owner CMS",
+      "technologies": "Next.js, TypeScript, Cloudflare Workers, Cloudflare D1, GitHub Pages",
       "bullets": [
-        "Built and deployed the company's service catalogue, customer enquiry flows and business information in a mobile-friendly website.",
-        "Live site: https://www.sntechsolutions.in/ | GitHub: https://github.com/Satvik-Nayak/SN-Tech-Solutions"
+        "Built a developer portfolio with project case studies, GitHub activity, editable ATS resume templates, and an authenticated CMS.",
+        "Live Site: https://satvik-nayak.github.io/portfolio-satviknayak/ | GitHub: https://github.com/Satvik-Nayak/portfolio-satviknayak"
       ]
     },
     {
-      "title": "Satvik Nayak – Developer Portfolio & Owner CMS",
-      "technologies": "Next.js, TypeScript, Cloudflare Workers, D1, GitHub Pages",
+      "title": "SN Tech Solutions – Business Portal",
+      "technologies": "Next.js, TypeScript, Responsive Web Design",
       "bullets": [
-        "Created a developer portfolio with project case studies, GitHub activity, editable ATS resume templates and an authenticated owner dashboard for publishing content.",
-        "Live site: https://satvik-nayak.github.io/portfolio-satviknayak/ | GitHub: https://github.com/Satvik-Nayak/portfolio-satviknayak"
-      ]
-    },
-    {
-      "title": "Jayadeva Construction – Business Website",
-      "technologies": "HTML, CSS, JavaScript, GitHub Pages",
-      "bullets": [
-        "Created a responsive website presenting construction, interiors, engineering services, project information and client enquiries in coastal Karnataka.",
-        "Live site: https://satvik-nayak.github.io/jayadev-construction-website/ | GitHub: https://github.com/Satvik-Nayak/jayadev-construction-website"
-      ]
-    },
-    {
-      "title": "TransRent – Vehicle Rental Management System",
-      "technologies": "Java, MySQL, HTML/CSS",
-      "bullets": [
-        "Developed vehicle search, comparison, authentication, booking, availability tracking and administrative inventory workflows backed by MySQL."
+        "Engineered and deployed a mobile-friendly service catalogue and customer enquiry portal for SN Tech Solutions.",
+        "Live Site: https://www.sntechsolutions.in/ | GitHub: https://github.com/Satvik-Nayak/SN-Tech-Solutions"
       ]
     },
     {
       "title": "College Management System",
-      "technologies": "React.js, Node.js, JavaScript, MySQL",
+      "technologies": "React.js, Node.js, MySQL",
       "bullets": [
-        "Designed a centralized academic management system with student records, role-based access, reporting and an administrative dashboard."
+        "Academic portal with student records, role-based access, reporting, and admin dashboard."
       ]
     },
     {
-      "title": "Attendance Management System",
-      "technologies": "PHP, MySQL, HTML, CSS, JavaScript",
+      "title": "TransRent – Vehicle Rental System",
+      "technologies": "Java, MySQL, HTML/CSS",
       "bullets": [
-        "Developed role-based login, student attendance tracking, database integration and automated reporting."
+        "Vehicle search, comparison, auth, booking, availability tracking, and inventory workflows."
       ]
     }
   ],
   "educationEntries": [
     {
-      "degree": "Bachelor of Engineering, Computer Science Engineering",
-      "institution": "Anjuman Institute of Technology and Management, Bhatkal, Karnataka (Visvesvaraya Technological University)",
-      "dates": "2022–2026"
+      "degree": "B.E., Computer Science Engineering",
+      "institution": "Anjuman Institute of Technology and Management, Bhatkal (VTU)",
+      "dates": "2022 – 2026"
     },
     {
       "degree": "Pre-University (PCMB)",
-      "institution": "Government PU College, Hiregutti, Kumta, Karnataka",
+      "institution": "Govt. PU College, Kumta",
       "dates": "2020–2022"
     },
     {
-      "degree": "Secondary School Education (SSLC)",
-      "institution": "Sri Katagideva Secondary School, Mogta Moralli, Ankola, Karnataka",
+      "degree": "SSLC",
+      "institution": "Sri Katagideva Secondary School, Ankola",
       "dates": "2019–2020"
     }
   ],
   "certifications": [
-    "Deloitte Australia – Data Analytics Job Simulation, Forage (July 2026)",
-    "Python Programming for Academic Projects – Government College (Autonomous), Rajahmundry",
-    "Java Programming – DataFlair",
-    "C Programming – DataFlair",
-    "Web Development – Internshala"
+    "Deloitte Australia Data Analytics Job Simulation (Forage, Jul 2026 — Excel & Tableau)",
+    "Python Programming for Academic Projects (Govt. College, Rajahmundry)",
+    "Java Programming & C Programming (DataFlair)",
+    "Web Development (Internshala)"
   ],
   "languages": [
     "English",
