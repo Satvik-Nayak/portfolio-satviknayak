@@ -20,7 +20,7 @@ export const companyProfile = (/* cms:companyProfile:start */
   "email": "info@sntechsolutions.in",
   "phone": "+91 8431161859",
   "alternatePhone": "+91 7676740564",
-  "logoPlaceholderPath": "/images/sntech-logo-placeholder.svg",
+  "logoPlaceholderPath": "/uploads/3be5e7e9-6dd0-44ba-888d-b3e8219e57ce.webp",
   "description": "SN Tech Solutions is a technology services company committed to delivering reliable, innovative and customized IT solutions for individuals, businesses and organizations. Our services cover software development, IT infrastructure, security systems, networking, computer hardware and digital transformation."
 }
 /* cms:companyProfile:end */) as const;

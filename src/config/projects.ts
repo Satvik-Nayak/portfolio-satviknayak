@@ -112,6 +112,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "CSS3",
       "JavaScript"
     ],
+    "additionalTech": [],
     "highlights": [
       "Digital attendance management",
       "Student record management",
@@ -121,6 +122,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
     ],
     "githubUrl": null,
     "liveDemoUrl": null,
+    "isLiveConfigured": false,
     "thumbnailPath": "/images/projects/attendance.jpg",
     "caseStudy": {
       "problemStatement": "Manual paper-based attendance tracking is time-consuming, prone to transcription errors, and makes generating periodic attendance summaries slow for educators and administrators.",
@@ -165,6 +167,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "HTML5",
       "CSS3"
     ],
+    "additionalTech": [],
     "highlights": [
       "Student information management",
       "Secure authentication",
@@ -175,6 +178,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
     ],
     "githubUrl": null,
     "liveDemoUrl": null,
+    "isLiveConfigured": false,
     "thumbnailPath": "/images/projects/college.jpg",
     "caseStudy": {
       "problemStatement": "Educational institutions often manage student profiles, academic records, and administrative notices across disconnected spreadsheets and manual registers.",
@@ -217,6 +221,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "JavaScript",
       "Responsive Web Design"
     ],
+    "additionalTech": [],
     "highlights": [
       "Technology service catalog presentation",
       "Company branding & proprietorship positioning",

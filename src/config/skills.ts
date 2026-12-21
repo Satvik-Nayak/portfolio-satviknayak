@@ -74,7 +74,8 @@ export const skillCategories: SkillCategory[] = /* cms:skillCategories:start */
       },
       {
         "name": "Responsive Web Design",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       }
     ]
   },
@@ -100,7 +101,8 @@ export const skillCategories: SkillCategory[] = /* cms:skillCategories:start */
       },
       {
         "name": "API Integration",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       }
     ]
   },
@@ -121,7 +123,8 @@ export const skillCategories: SkillCategory[] = /* cms:skillCategories:start */
       },
       {
         "name": "Convex",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       }
     ]
   },
@@ -137,7 +140,8 @@ export const skillCategories: SkillCategory[] = /* cms:skillCategories:start */
       },
       {
         "name": "Vapi AI",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       },
       {
         "name": "OpenCV",
@@ -146,7 +150,8 @@ export const skillCategories: SkillCategory[] = /* cms:skillCategories:start */
       },
       {
         "name": "MediaPipe",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       },
       {
         "name": "TensorFlow",
@@ -155,7 +160,8 @@ export const skillCategories: SkillCategory[] = /* cms:skillCategories:start */
       },
       {
         "name": "AI-powered application development",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       }
     ]
   },
@@ -210,23 +216,28 @@ export const skillCategories: SkillCategory[] = /* cms:skillCategories:start */
     "items": [
       {
         "name": "Advanced Microsoft Excel",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       },
       {
         "name": "Pivot Tables",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       },
       {
         "name": "VLOOKUP",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       },
       {
         "name": "Data Analysis",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       },
       {
         "name": "Data Visualization",
-        "usage": "project"
+        "usage": "project",
+        "iconSlug": ""
       }
     ]
   },
@@ -237,23 +248,28 @@ export const skillCategories: SkillCategory[] = /* cms:skillCategories:start */
     "items": [
       {
         "name": "Advanced Full-Stack Development",
-        "usage": "learning"
+        "usage": "learning",
+        "iconSlug": ""
       },
       {
         "name": "Mobile Application Development",
-        "usage": "learning"
+        "usage": "learning",
+        "iconSlug": ""
       },
       {
         "name": "Software Architecture",
-        "usage": "learning"
+        "usage": "learning",
+        "iconSlug": ""
       },
       {
         "name": "Cloud Deployment",
-        "usage": "learning"
+        "usage": "learning",
+        "iconSlug": ""
       },
       {
         "name": "Advanced AI Integration",
-        "usage": "learning"
+        "usage": "learning",
+        "iconSlug": ""
       }
     ]
   }

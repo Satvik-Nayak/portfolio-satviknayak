@@ -51,6 +51,7 @@ export const experiences: ExperienceItem[] = /* cms:experiences:start */
     "role": "Job Ready Software Intern",
     "organization": "Edutainer",
     "duration": "Feb 2 – May 9, 2026",
+    "location": "",
     "type": "Internship",
     "responsibilities": [
       "Built a responsive portfolio site with HTML, CSS, and Bootstrap.",
