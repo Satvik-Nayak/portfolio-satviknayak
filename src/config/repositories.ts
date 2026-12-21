@@ -9,7 +9,7 @@ export const repositoryProfiles: RepositoryProfile[] = /* cms:repositoryProfiles
   },
   {
     "repoName": "portfolio-satviknayak",
-    "description": "Personal developer portfolio featuring project case studies, a résumé, business services and live GitHub activity, built with Next.js and TypeScript.",
+    "description": "Personal developer portfolio featuring project case studies, a resume, business services and live GitHub activity, built with Next.js and TypeScript.",
     "liveUrl": "https://satvik-nayak.github.io/portfolio-satviknayak/",
     "overrideDescription": false
   },

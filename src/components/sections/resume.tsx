@@ -26,7 +26,7 @@ export function ResumeDocument({ template }: { template: ResumeTemplate }) {
   const links = [r.linkedinUrl, r.githubUrl].filter(Boolean);
   const contact = [r.location, r.phone, r.email].filter(Boolean);
   return (
-    <article className={`ats-sheet ats-${template}`} aria-label={`${r.name} résumé`}>
+    <article className={`ats-sheet ats-${template}`} aria-label={`${r.name} resume`}>
       <header className="ats-document-header">
         <h2>{r.name}</h2>
         <p>{contact.join(" | ")}</p>
@@ -72,16 +72,16 @@ export function ResumeSection({ standalone = false }: { standalone?: boolean }) 
       <div className="resume-container">
         <div className="no-print resume-intro">
           <div>
-            <p className="resume-kicker">Résumé</p>
-            {standalone ? <h1 className="resume-page-heading">Professional résumé</h1> : <h2 className="resume-page-heading">Professional résumé</h2>}
+            <p className="resume-kicker">Resume</p>
+            {standalone ? <h1 className="resume-page-heading">Professional resume</h1> : <h2 className="resume-page-heading">Professional resume</h2>}
             <p className="resume-description">Two ATS-friendly, single-column templates. Choose a layout and save a text-based PDF.</p>
           </div>
           <div className="resume-actions">
-            {standalone ? <button className="resume-primary" type="button" onClick={print}><Printer size={17} aria-hidden="true" /> Save as PDF / Print</button> : <Link className="resume-primary" href={`/resume?template=${template}`}><Eye size={17} aria-hidden="true" /> View &amp; save résumé</Link>}
+            {standalone ? <button className="resume-primary" type="button" onClick={print}><Printer size={17} aria-hidden="true" /> Save as PDF / Print</button> : <Link className="resume-primary" href={`/resume?template=${template}`}><Eye size={17} aria-hidden="true" /> View &amp; save resume</Link>}
             {siteConfig.resumePdfPath && <a className="resume-secondary" href={publicAsset(siteConfig.resumePdfPath)} download><Download size={17} aria-hidden="true" /> Uploaded PDF</a>}
           </div>
         </div>
-        <div className="no-print resume-template-control" aria-label="Résumé template">
+        <div className="no-print resume-template-control" aria-label="Resume template">
           <button type="button" className="resume-template" aria-pressed={template === "classic"} onClick={() => choose("classic")}><span className="resume-template-name">Classic</span><span className="resume-template-sub">Navy headings · serif</span></button>
           <button type="button" className="resume-template" aria-pressed={template === "modern"} onClick={() => choose("modern")}><span className="resume-template-name">Modern</span><span className="resume-template-sub">Clean · sans-serif</span></button>
           {standalone && <p className="resume-print-hint">Select Save as PDF in your browser’s print dialog. Turn off browser headers and footers.</p>}

@@ -4,8 +4,8 @@ const REPO="https://github.com/Satvik-Nayak/portfolio-satviknayak";
 const app=document.getElementById("app"), logout=document.getElementById("logout");
 let state={data:null,schema:null,revision:null,uploads:new Map(),dirty:false,tab:"siteConfig",busy:false,email:null};
 const sections=[
-  ["siteConfig","Personal profile & photos","Profile, hero text, contact details, education, gallery and résumé PDF"],
-  ["resumeConfig","ATS résumé templates","Edit the résumé’s contact details, summary, skills, experience, projects, education, certifications and languages. Both templates use this content."],
+  ["siteConfig","Personal profile & photos","Profile, hero text, contact details, education, gallery and resume PDF"],
+  ["resumeConfig","ATS resume templates","Edit the resume’s contact details, summary, skills, experience, projects, education, certifications and languages. Both templates use this content."],
   ["projects","Projects","Add, edit, reorder or remove projects, case studies, links, cover photos and galleries"],
   ["blogArticles","Blog articles","Write, edit or remove articles and add article photos"],
   ["experiences","Work experience","Roles, organizations, dates, responsibilities and technologies"],
@@ -16,7 +16,7 @@ const sections=[
   ["repositoryProfiles","Public repositories","Edit portfolio repository summaries and deployment links"],
   ["account","Account settings","Change your password or renew GitHub authorization"]
 ];
-const labels={defaultTemplate:"Default résumé design",technicalSkills:"Technical skills",experienceEntries:"Internships & experience",projectEntries:"Résumé projects",educationEntries:"Education",linkedinUrl:"LinkedIn URL (optional)",category:"Category",details:"Skills / keywords",dates:"Dates",bullets:"Bullet points",profileImagePath:"Hero portrait",aboutImagePath:"About portrait",founderImagePath:"Founder portrait",thumbnailPath:"Cover photo",galleryPaths:"Photo gallery",resumePdfPath:"Résumé PDF",logoPlaceholderPath:"Company logo",certificateImagePlaceholder:"Certificate photo",issuingOrganizationPlaceholder:"Issuing organization",datePlaceholder:"Date",githubUrl:"GitHub repository URL",liveDemoUrl:"Live demo URL",repoName:"Repository name",isEditableDraft:"Draft (internal label only)",overrideDescription:"Override GitHub description",liveUrl:"Live website URL",iconSlug:"Simple Icons identifier",type:"Experience type",usage:"Skill status",slug:"URL slug",id:"Unique ID",coreValues:"Core values"};
+const labels={defaultTemplate:"Default resume design",technicalSkills:"Technical skills",experienceEntries:"Internships & experience",projectEntries:"Resume projects",educationEntries:"Education",linkedinUrl:"LinkedIn URL (optional)",category:"Category",details:"Skills / keywords",dates:"Dates",bullets:"Bullet points",profileImagePath:"Hero portrait",aboutImagePath:"About portrait",founderImagePath:"Founder portrait",thumbnailPath:"Cover photo",galleryPaths:"Photo gallery",resumePdfPath:"Resume PDF",logoPlaceholderPath:"Company logo",certificateImagePlaceholder:"Certificate photo",issuingOrganizationPlaceholder:"Issuing organization",datePlaceholder:"Date",githubUrl:"GitHub repository URL",liveDemoUrl:"Live demo URL",repoName:"Repository name",isEditableDraft:"Draft (internal label only)",overrideDescription:"Override GitHub description",liveUrl:"Live website URL",iconSlug:"Simple Icons identifier",type:"Experience type",usage:"Skill status",slug:"URL slug",id:"Unique ID",coreValues:"Core values"};
 const title=k=>labels[k]||k.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/^./,s=>s.toUpperCase());
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 function button(txt,cls,fn){const b=el("button",cls,txt);b.type="button";b.addEventListener("click",fn);return b;}
@@ -130,7 +130,7 @@ function renderDashboard(){
   const editor=el("div","editor");
   if(state.tab==="account")editor.append(accountEditor(workspace));
   else{const section=el("section");if(state.tab==="resumeConfig"){
-    const guide=el("div","guide resume-guide");guide.append(el("strong","","Edit once, use both designs"),el("p","","Classic matches your original résumé; Modern uses a clean single-column layout. Both have selectable text and can be saved as PDF. Your résumé contact details are separate from the portfolio profile. Changes become public only after publishing."),link("Open published résumé ↗",PORTFOLIO+"/resume/"));section.append(guide);
+    const guide=el("div","guide resume-guide");guide.append(el("strong","","Edit once, use both designs"),el("p","","Classic matches your original resume; Modern uses a clean single-column layout. Both have selectable text and can be saved as PDF. Your resume contact details are separate from the portfolio profile. Changes become public only after publishing."),link("Open published resume ↗",PORTFOLIO+"/resume/"));section.append(guide);
   }section.append(makeEditor(state.data[state.tab],state.schema.fields[state.tab],state.tab,v=>{state.data[state.tab]=v;changed();}));editor.append(section);}
   workspace.append(editor);const sticky=el("div","sticky-save"),status=el("span","status",state.dirty?"Unpublished changes":"All loaded changes saved");status.id="save-status";sticky.append(status,button("Publish changes","publish",publish));workspace.append(sticky);document.querySelectorAll(".publish").forEach(b=>b.disabled=state.busy||!state.dirty||!state.data);
 }

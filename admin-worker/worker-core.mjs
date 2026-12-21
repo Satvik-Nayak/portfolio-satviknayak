@@ -158,12 +158,12 @@ function validateData(raw){
   const data=normalize(raw,SCHEMA,"content");
   if(!data.siteConfig.name.trim()||!data.siteConfig.hero.typingRoles.length||!data.siteConfig.about.coreValues.length||!data.siteConfig.education.length)throw err("Provide a name, at least one typing role, education record and core value.");
   const resume=data.resumeConfig;
-  if(!resume.name.trim()||!resume.summary.trim()||!resume.email.trim()||!resume.phone.trim())throw err("Provide a résumé name, email, phone and professional summary.");
+  if(!resume.name.trim()||!resume.summary.trim()||!resume.email.trim()||!resume.phone.trim())throw err("Provide a resume name, email, phone and professional summary.");
   email(resume.email);
-  if(!["classic","modern"].includes(resume.defaultTemplate))throw err("Choose a valid résumé template.");
-  for(const x of resume.technicalSkills)if(!x.category.trim()||!x.details.trim())throw err("Each résumé skill category needs a category and details.");
-  for(const x of [...resume.experienceEntries,...resume.projectEntries])if(!x.title.trim())throw err("Each résumé experience or project needs a title.");
-  for(const x of resume.educationEntries)if(!x.degree.trim()||!x.institution.trim())throw err("Each résumé education entry needs a degree and institution.");
+  if(!["classic","modern"].includes(resume.defaultTemplate))throw err("Choose a valid resume template.");
+  for(const x of resume.technicalSkills)if(!x.category.trim()||!x.details.trim())throw err("Each resume skill category needs a category and details.");
+  for(const x of [...resume.experienceEntries,...resume.projectEntries])if(!x.title.trim())throw err("Each resume experience or project needs a title.");
+  for(const x of resume.educationEntries)if(!x.degree.trim()||!x.institution.trim())throw err("Each resume education entry needs a degree and institution.");
   if(!data.projects.length)throw err("Keep at least one project so existing case-study routing remains available.");
   for(const [items,key,label] of [[data.projects,"slug","Projects"],[data.blogArticles,"slug","Articles"],[data.experiences,"id","Experience"],[data.workshopsAndLearning,"id","Workshops"],[data.skillCategories,"id","Skills"],[data.serviceCategories,"id","Services"]])keyList(items,key,label);
   for(const p of data.projects){if(!p.title.trim()||!p.category.trim()||!p.thumbnailPath)throw err("Each project needs a title, category and cover image.");p.isLiveConfigured=Boolean(p.liveDemoUrl);}

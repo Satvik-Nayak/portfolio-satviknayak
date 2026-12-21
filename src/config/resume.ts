@@ -116,7 +116,7 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       "title": "Satvik Nayak – Developer Portfolio & Owner CMS",
       "technologies": "Next.js, TypeScript, Cloudflare Workers, D1, GitHub Pages",
       "bullets": [
-        "Created a developer portfolio with project case studies, GitHub activity, editable ATS résumé templates and an authenticated owner dashboard for publishing content.",
+        "Created a developer portfolio with project case studies, GitHub activity, editable ATS resume templates and an authenticated owner dashboard for publishing content.",
         "Live site: https://satvik-nayak.github.io/portfolio-satviknayak/ | GitHub: https://github.com/Satvik-Nayak/portfolio-satviknayak"
       ]
     },
