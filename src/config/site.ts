@@ -4,7 +4,7 @@ export const siteConfig = (/* cms:siteConfig:start */
   "initials": "SN",
   "professionalTitle": "Full-Stack Web Developer | Computer Science Engineer | Software Engineer / GET Candidate",
   "companyName": "SN Tech Solutions",
-  "designation": "Founder & Lead Web Developer (Independent)",
+  "designation": "Full-Stack Web Developer",
   "location": "Ankola, Uttara Kannada, Karnataka, India",
   "graduationYear": "2026",
   "preferredJobLocations": [
@@ -17,7 +17,7 @@ export const siteConfig = (/* cms:siteConfig:start */
     "Graduate Engineer Trainee",
     "Full-Stack Developer"
   ],
-  "availability": "Open to job opportunities, collaborations and freelance projects",
+  "availability": "Open to full-time software engineering and graduate engineer opportunities",
   "openToWorkText": "Open to Work · Bengaluru / Remote",
   "phone": "+91 8431161859",
   "email": "satviknayak63@gmail.com",
@@ -34,7 +34,7 @@ export const siteConfig = (/* cms:siteConfig:start */
   "hero": {
     "greeting": "Hello, I'm",
     "tagline": "I build and deploy full-stack websites and software.",
-    "description": "2026 Computer Science Engineering graduate delivering production web applications with Next.js, TypeScript and Cloudflare. I develop responsive frontends, backend workflows and database-driven solutions, and am open to software engineering roles in Bengaluru or remotely.",
+    "description": "2026 Computer Science Engineering graduate with a software development internship and hands-on full-stack, AI and freelance web projects. Seeking full-time Software Engineer and Graduate Engineer Trainee roles in Bengaluru or remotely.",
     "typingRoles": [
       "Software Developer",
       "Full-Stack Web Developer",
@@ -45,9 +45,9 @@ export const siteConfig = (/* cms:siteConfig:start */
     "paragraphs": [
       "I studied Computer Science and Engineering at Anjuman Institute of Technology and Management in Bhatkal and graduated in 2026.",
       "I like working across the whole application, from what someone sees on screen to how their records are stored and retrieved.",
-      "Since 2023, I have delivered independent client software projects through SN Tech Solutions, focusing on responsive web applications, enquiry workflows, deployment and maintenance.",
+      "My freelance web projects include the SN Tech Solutions business portal and Divine Nest Homestay website, with responsive interfaces, enquiry workflows and cloud deployment.",
       "For Divine Stay in Gokarna, I put room rates, booking terms, and a WhatsApp enquiry on the same site so guests can check the details before reaching out.",
-      "I’m open to software development and graduate engineer roles in Bengaluru or remotely."
+      "I’m looking for full-time software development and graduate engineer roles in Bengaluru or remotely."
     ],
     "coreValues": [
       {

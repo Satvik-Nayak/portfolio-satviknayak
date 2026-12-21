@@ -208,27 +208,28 @@ export const projects: ProjectItem[] = /* cms:projects:start */
   {
     "slug": "sn-tech-solutions-website",
     "title": "SN Tech Solutions Business Website",
-    "category": "Business Website / Digital Solutions",
+    "category": "Freelance Client Project / Business Website",
     "filterTags": [
+      "Freelance Client Projects",
       "Business",
       "Web",
       "Full-Stack"
     ],
-    "description": "Official business website showcasing SN Tech Solutions' technology services, company branding, customer engagement, and digital presence across software, IT infrastructure, and security systems.",
+    "description": "Developed and deployed a responsive business portal for SN Tech Solutions using Next.js and TypeScript. The website presents a searchable service catalogue and customer enquiry workflows.",
     "techStack": [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
+      "Next.js",
+      "TypeScript",
+      "React.js",
       "Responsive Web Design"
     ],
     "additionalTech": [],
     "highlights": [
-      "Technology service catalog presentation",
-      "Company branding & proprietorship positioning",
-      "Customer engagement & inquiry channels",
-      "Mobile-first responsive digital presence"
+      "Responsive service catalogue",
+      "Customer enquiry portal",
+      "Mobile-first design",
+      "Production deployment"
     ],
-    "githubUrl": null,
+    "githubUrl": "https://github.com/Satvik-Nayak/SN-Tech-Solutions",
     "liveDemoUrl": "https://www.sntechsolutions.in/",
     "isLiveConfigured": true,
     "thumbnailPath": "/images/projects/sntech.jpg",
@@ -254,6 +255,53 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       ]
     },
     "galleryPaths": []
+  },
+  {
+    "slug": "divine-nest-homestay",
+    "title": "Divine Nest Homestay – Booking & Content Management Website",
+    "category": "Freelance Client Project / Hospitality Website",
+    "filterTags": [
+      "Freelance Client Projects",
+      "Business",
+      "Web"
+    ],
+    "description": "Built a responsive homestay website with 360° virtual tours, property media, room rates, guest travel guidance and WhatsApp enquiries. Implemented owner/manager workflows for seasonal offers and review approvals.",
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Cloudflare Pages",
+      "Cloudflare Workers"
+    ],
+    "additionalTech": [],
+    "highlights": [
+      "360° virtual tours and property media",
+      "Room rates and seasonal offers",
+      "WhatsApp booking enquiries",
+      "Owner/manager content and review approval workflows"
+    ],
+    "githubUrl": "https://github.com/Satvik-Nayak/divine-stay",
+    "liveDemoUrl": "https://divine-stay.pages.dev/",
+    "isLiveConfigured": true,
+    "thumbnailPath": "/images/projects/divine-nest.webp",
+    "galleryPaths": [],
+    "caseStudy": {
+      "problemStatement": "A homestay needs a responsive website where potential guests can explore its property, room information and local attractions before making an enquiry.",
+      "solution": "Built a responsive site with property media, virtual tours and WhatsApp enquiries, along with owner/manager tools for rates, offers and review approvals.",
+      "architecture": [
+        "Frontend: responsive HTML, CSS and JavaScript.",
+        "Cloudflare Pages for public site deployment.",
+        "Cloudflare Workers for owner/manager content workflows."
+      ],
+      "implementedFeatures": [
+        "Property media and virtual tours",
+        "Room rates and seasonal offers",
+        "WhatsApp enquiries",
+        "Review approval workflows"
+      ],
+      "proposedFeatures": [],
+      "futureEnhancements": []
+    }
   }
 ]
 /* cms:projects:end */;

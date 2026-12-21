@@ -23,7 +23,7 @@ export function Footer() {
               </div>
             </div>
             <p className="mt-4 text-sm font-medium text-slate-700 dark:text-slate-300">
-              {siteConfig.designation} – {siteConfig.companyName}
+              Open to full-time software engineering roles
             </p>
             <p className="mt-1 font-mono text-xs text-cyan-600 dark:text-cyan-400">
               &ldquo;{siteConfig.footer.quote}&rdquo;

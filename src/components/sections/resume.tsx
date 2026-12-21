@@ -44,6 +44,8 @@ function ResumeHeading({ children }: { children: React.ReactNode }) {
 
 export function ResumeDocument({ template }: { template: ResumeTemplate }) {
   const r = resumeConfig;
+  const clientProjects = r.projectEntries.filter(item => item.title.endsWith(" (Freelance Client Project)"));
+  const keyProjects = r.projectEntries.filter(item => !item.title.endsWith(" (Freelance Client Project)"));
   const links = [r.linkedinUrl, r.githubUrl, "https://satvik-nayak.github.io/portfolio-satviknayak/"].filter(Boolean);
   const contact = [r.location, r.phone, r.email].filter(Boolean);
   return (
@@ -55,8 +57,9 @@ export function ResumeDocument({ template }: { template: ResumeTemplate }) {
       </header>
       {r.summary && <section><ResumeHeading>Professional Summary</ResumeHeading><p>{r.summary}</p></section>}
       {r.technicalSkills.length > 0 && <section><ResumeHeading>Technical Skills</ResumeHeading><ul className="ats-skill-list">{r.technicalSkills.map((item, i) => <li key={i}><strong>{item.category}:</strong> {item.details}</li>)}</ul></section>}
-      {r.experienceEntries.length > 0 && <section><ResumeHeading>Internship &amp; Professional Experience</ResumeHeading>{r.experienceEntries.map((item, i) => <ResumeBlock key={i} entry={item} detail={item.dates} />)}</section>}
-      {r.projectEntries.length > 0 && <section><ResumeHeading>Key Projects</ResumeHeading>{r.projectEntries.map((item, i) => <ResumeBlock key={i} entry={item} detail={item.technologies} project />)}</section>}
+      {r.experienceEntries.length > 0 && <section><ResumeHeading>Internship Experience</ResumeHeading>{r.experienceEntries.map((item, i) => <ResumeBlock key={i} entry={item} detail={item.dates} />)}</section>}
+      {keyProjects.length > 0 && <section><ResumeHeading>Key Projects</ResumeHeading>{keyProjects.map((item, i) => <ResumeBlock key={i} entry={item} detail={item.technologies} project />)}</section>}
+      {clientProjects.length > 0 && <section><ResumeHeading>Freelance Client Projects</ResumeHeading>{clientProjects.map((item, i) => <ResumeBlock key={i} entry={{ ...item, title: item.title.replace(/ \(Freelance Client Project\)$/, "") }} detail={item.technologies} project />)}</section>
       {r.educationEntries.length > 0 && <section><ResumeHeading>Education</ResumeHeading><ul className="ats-education">{r.educationEntries.map((item, i) => <li key={i}><strong>{item.degree}</strong> – {item.institution}{item.dates && <> | {item.dates}</>}</li>)}</ul></section>}
       {r.certifications.length > 0 && <section><ResumeHeading>Certifications</ResumeHeading><Bullets bullets={r.certifications} /></section>}
       {r.languages.length > 0 && <section><ResumeHeading>Languages</ResumeHeading><p>{r.languages.join(", ")}</p></section>}

@@ -47,7 +47,7 @@ export function AboutSection() {
           >
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <Badge variant="cyan">B.E. CSE (2026 Batch)</Badge>
-              <Badge variant="purple">Independent Web Developer – SN Tech Solutions</Badge>
+              <Badge variant="purple">Full-Stack Web Developer</Badge>
               <Badge variant="emerald">
                 <MapPin className="h-3 w-3" />
                 Bengaluru / Remote
@@ -86,7 +86,7 @@ export function AboutSection() {
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#070b18]">
                 <Image
                   src={publicAsset(siteConfig.aboutImagePath)}
-                  alt="Satvik Nayak — Computer Science Engineer & Founder of SN Tech Solutions"
+                  alt="Satvik Nayak — Computer Science Engineer"
                   fill
                   className="object-cover object-center"
                 />
@@ -97,7 +97,7 @@ export function AboutSection() {
                     {siteConfig.name}
                   </p>
                   <p className="font-mono text-[11px] text-cyan-600 dark:text-cyan-400">
-                    {siteConfig.designation} · {siteConfig.companyName}
+                    {siteConfig.designation}
                   </p>
                 </div>
                 <span className="rounded-lg bg-cyan-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-cyan-600 dark:text-cyan-300">

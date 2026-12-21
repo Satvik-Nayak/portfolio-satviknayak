@@ -18,7 +18,7 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
   "linkedinUrl": "https://www.linkedin.com/in/satvikankola/",
   "githubUrl": "https://github.com/Satvik-Nayak/",
   "defaultTemplate": "classic",
-  "summary": "2026 Computer Science Engineering graduate experienced in full-stack web applications, database-driven systems, and AI-powered products. Completed a 15-week software internship at Edutainer and shipped production client websites (Next.js, TypeScript, Cloudflare) plus FlexiFit, a real-time AI fitness platform. Grounded in DSA, OOP, DBMS, and REST APIs; seeking Software Engineer, Full-Stack/Frontend, or GET roles (Bengaluru / Remote).",
+  "summary": "2026 Computer Science Engineering graduate with a 15-week software development internship at Edutainer and hands-on experience building full-stack web applications, database-driven systems and AI products. Completed freelance website projects using Next.js, TypeScript and Cloudflare; developed FlexiFit, a real-time AI fitness platform. Seeking full-time Software Engineer, Full-Stack/Frontend or Graduate Engineer Trainee roles in Bengaluru or remotely.",
   "technicalSkills": [
     {
       "category": "Languages",
@@ -53,14 +53,6 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
         "Completed a 15-week hands-on internship building responsive web and mobile modules with HTML5, CSS3, JavaScript, Bootstrap, React.js, Kotlin, and Android Studio.",
         "Engineered reusable React components with state management and Android XML UIs while practicing structured debugging."
       ]
-    },
-    {
-      "title": "SN Tech Solutions — Founder & Lead Web Developer (Independent)",
-      "dates": "2023 – Present",
-      "bullets": [
-        "Built and deployed production client websites and enquiry workflows with Next.js, TypeScript and Cloudflare Pages/Workers.",
-        "Translated client requirements into responsive web apps; managed implementation, deployment, maintenance and improvements."
-      ]
     }
   ],
   "projectEntries": [
@@ -75,31 +67,12 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       ]
     },
     {
-      "title": "Divine Nest Homestay – Booking & Content Management Website",
-      "technologies": "HTML5, CSS3, JavaScript, Cloudflare Pages, Cloudflare Workers",
-      "liveDemoUrl": "https://divine-stay.pages.dev/",
-      "githubUrl": "https://github.com/Satvik-Nayak/divine-stay",
-      "bullets": [
-        "Developed a responsive homestay website with 360° virtual tours, property media, travel guide, and WhatsApp enquiries.",
-        "Implemented owner/manager workflows via Cloudflare Workers for room rates, seasonal offers, and review approvals."
-      ]
-    },
-    {
       "title": "Developer Portfolio & Authenticated Owner CMS",
       "technologies": "Next.js, TypeScript, Cloudflare Workers, Cloudflare D1, GitHub Pages",
       "liveDemoUrl": "https://satvik-nayak.github.io/portfolio-satviknayak/",
       "githubUrl": "https://github.com/Satvik-Nayak/portfolio-satviknayak",
       "bullets": [
         "Built a developer portfolio with project case studies, GitHub activity, editable ATS resume templates, and an authenticated CMS."
-      ]
-    },
-    {
-      "title": "SN Tech Solutions – Business Portal",
-      "technologies": "Next.js, TypeScript, Responsive Web Design",
-      "liveDemoUrl": "https://www.sntechsolutions.in/",
-      "githubUrl": "https://github.com/Satvik-Nayak/SN-Tech-Solutions",
-      "bullets": [
-        "Engineered and deployed a mobile-friendly service catalogue and customer enquiry portal for SN Tech Solutions."
       ]
     },
     {
@@ -110,6 +83,25 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       "bullets": [
         "College Management System (React.js, Node.js, MySQL): Academic portal with student records, role-based access, reporting, and admin dashboard.",
         "TransRent – Vehicle Rental System (Java, MySQL, HTML/CSS): Vehicle search, comparison, auth, booking, availability tracking, and inventory workflows."
+      ]
+    },
+    {
+      "title": "Divine Nest Homestay – Booking & Content Management Website (Freelance Client Project)",
+      "technologies": "HTML5, CSS3, JavaScript, Cloudflare Pages, Cloudflare Workers",
+      "liveDemoUrl": "https://divine-stay.pages.dev/",
+      "githubUrl": "https://github.com/Satvik-Nayak/divine-stay",
+      "bullets": [
+        "Developed a responsive homestay website with 360° virtual tours, property media, travel guide, and WhatsApp enquiries.",
+        "Implemented owner/manager workflows via Cloudflare Workers for room rates, seasonal offers, and review approvals."
+      ]
+    },
+    {
+      "title": "SN Tech Solutions – Business Portal (Freelance Client Project)",
+      "technologies": "Next.js, TypeScript, Responsive Web Design",
+      "liveDemoUrl": "https://www.sntechsolutions.in/",
+      "githubUrl": "https://github.com/Satvik-Nayak/SN-Tech-Solutions",
+      "bullets": [
+        "Engineered and deployed a mobile-friendly service catalogue and customer enquiry portal for SN Tech Solutions."
       ]
     }
   ],

@@ -22,28 +22,6 @@ export interface WorkshopItem {
 export const experiences: ExperienceItem[] = /* cms:experiences:start */
 [
   {
-    "id": "sn-tech-solutions",
-    "role": "Founder & Lead Web Developer (Independent)",
-    "organization": "SN Tech Solutions",
-    "duration": "2023–Present",
-    "location": "Ankola, Karnataka, India",
-    "type": "Entrepreneurship",
-    "responsibilities": [
-      "Built and deployed production client websites and enquiry workflows using Next.js, TypeScript, and Cloudflare Pages/Workers.",
-      "Implemented responsive service catalogues, booking enquiries and owner/manager content workflows.",
-      "Translated client requirements into web features and managed implementation, deployment, maintenance and improvements.",
-      "Delivered software independently through SN Tech Solutions, communicating directly with clients throughout development."
-    ],
-    "technologies": [
-      "Next.js",
-      "TypeScript",
-      "React.js",
-      "JavaScript",
-      "Cloudflare Pages & Workers",
-      "Git & GitHub"
-    ]
-  },
-  {
     "id": "edutainer-internship",
     "role": "Job Ready Software Intern",
     "organization": "Edutainer",

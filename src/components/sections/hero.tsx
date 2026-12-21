@@ -199,7 +199,7 @@ export function HeroSection() {
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-[#070b18]">
                   <Image
                     src={publicAsset(siteConfig.profileImagePath)}
-                    alt="Satvik Nayak — Software Developer & Founder of SN Tech Solutions"
+                    alt="Satvik Nayak — Software Developer"
                     fill
                     priority
                     className="object-cover object-center"
@@ -214,7 +214,7 @@ export function HeroSection() {
                     {siteConfig.designation}
                   </p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {siteConfig.companyName} · Est. 2023
+                    2026 CSE Graduate · Bengaluru / Remote
                   </p>
                 </div>
                 <span className="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-cyan-600 dark:text-cyan-300">

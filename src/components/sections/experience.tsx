@@ -21,8 +21,8 @@ export function ExperienceSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="04 / Experience & Learning"
-          title="Software Engineering & Practical Experience"
-          description="Independent software development, client-facing web application delivery and hands-on internship experience."
+          title="Software Development Internship"
+          description="Hands-on web and mobile development experience through the Edutainer internship."
         />
 
         {/* Experience Timeline */}
