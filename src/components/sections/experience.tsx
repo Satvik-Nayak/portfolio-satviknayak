@@ -21,8 +21,8 @@ export function ExperienceSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="04 / Experience & Learning"
-          title="Entrepreneurial & Practical Experience"
-          description="Leading technology operations at SN Tech Solutions alongside internship and workshop-based continuous learning."
+          title="Software Engineering & Practical Experience"
+          description="Independent software development, client-facing web application delivery and hands-on internship experience."
         />
 
         {/* Experience Timeline */}
@@ -50,7 +50,7 @@ export function ExperienceSection() {
                         ) : (
                           <Briefcase className="h-3 w-3" />
                         )}
-                        {exp.type}
+                        {exp.type === "Entrepreneurship" ? "Independent Development" : exp.type}
                       </Badge>
                     </div>
 

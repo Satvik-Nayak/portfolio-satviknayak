@@ -29,7 +29,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://satviknayak.dev";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteConfig.name} | Software Developer, CSE Engineer & Founder of SN Tech Solutions`,
+    default: `${siteConfig.name} | Full-Stack Web Developer & Computer Science Engineer`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.hero.description,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     "Satvik Nayak Software Engineer",
     "Satvik Nayak Portfolio",
     "Satvik Nayak Developer",
-    "SN Tech Solutions Founder",
+    "Independent Full-Stack Web Developer",
     "Computer Science Engineer Karnataka",
     "Software Developer Bengaluru",
     "Graduate Engineer Trainee 2026",
@@ -54,14 +54,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    title: `${siteConfig.name} | Software Developer & Founder – SN Tech Solutions`,
+    title: `${siteConfig.name} | Full-Stack Web Developer | Software Engineer`,
     description: siteConfig.hero.description,
     ...(isGitHubPages && { images: [siteUrl + siteConfig.profileImagePath] }),
     siteName: `${siteConfig.name} Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Software Developer & Technology Entrepreneur`,
+    title: `${siteConfig.name} | Full-Stack Web Developer & Computer Science Engineer`,
     description: siteConfig.hero.tagline,
   },
   robots: {

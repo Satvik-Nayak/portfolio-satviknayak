@@ -18,12 +18,12 @@ export function Footer() {
               <div>
                 <p className="font-display text-lg font-bold">{siteConfig.name}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Software Developer | Technology Entrepreneur
+                  Full-Stack Web Developer | Computer Science Engineer
                 </p>
               </div>
             </div>
             <p className="mt-4 text-sm font-medium text-slate-700 dark:text-slate-300">
-              Founder &amp; CEO – {siteConfig.companyName}
+              {siteConfig.designation} – {siteConfig.companyName}
             </p>
             <p className="mt-1 font-mono text-xs text-cyan-600 dark:text-cyan-400">
               &ldquo;{siteConfig.footer.quote}&rdquo;

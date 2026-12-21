@@ -23,27 +23,24 @@ export const experiences: ExperienceItem[] = /* cms:experiences:start */
 [
   {
     "id": "sn-tech-solutions",
-    "role": "Founder & CEO",
+    "role": "Founder & Lead Web Developer (Independent)",
     "organization": "SN Tech Solutions",
     "duration": "2023–Present",
     "location": "Ankola, Karnataka, India",
     "type": "Entrepreneurship",
     "responsibilities": [
-      "Managing technology service operations.",
-      "Coordinating IT infrastructure and security system projects.",
-      "Providing web development and digital solutions.",
-      "Managing customer requirements and technical service delivery.",
-      "Planning technology projects and business development.",
-      "Coordinating computer hardware, networking and CCTV solutions.",
-      "Building professional relationships with clients and technology partners.",
-      "Exploring innovative software and AI-powered business solutions."
+      "Built and deployed production client websites and enquiry workflows using Next.js, TypeScript, and Cloudflare Pages/Workers.",
+      "Implemented responsive service catalogues, booking enquiries and owner/manager content workflows.",
+      "Translated client requirements into web features and managed implementation, deployment, maintenance and improvements.",
+      "Delivered software independently through SN Tech Solutions, communicating directly with clients throughout development."
     ],
     "technologies": [
-      "Web Development",
-      "IT Infrastructure",
-      "Networking",
-      "Security & CCTV Systems",
-      "AI Business Solutions"
+      "Next.js",
+      "TypeScript",
+      "React.js",
+      "JavaScript",
+      "Cloudflare Pages & Workers",
+      "Git & GitHub"
     ]
   },
   {

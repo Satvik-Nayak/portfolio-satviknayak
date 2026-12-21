@@ -32,8 +32,8 @@ export function AboutSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="01 / About Me"
-          title="Engineering Software & Leading Technology Delivery"
-          description="Combining Computer Science fundamentals with real-world entrepreneurial execution."
+          title="Full-Stack Development & Software Engineering"
+          description="Applying Computer Science fundamentals to production web applications and practical software delivery."
         />
 
         <div className="grid gap-8 lg:grid-cols-12">
@@ -47,7 +47,7 @@ export function AboutSection() {
           >
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <Badge variant="cyan">B.E. CSE (2026 Batch)</Badge>
-              <Badge variant="purple">Founder &amp; CEO – SN Tech Solutions</Badge>
+              <Badge variant="purple">Independent Web Developer – SN Tech Solutions</Badge>
               <Badge variant="emerald">
                 <MapPin className="h-3 w-3" />
                 Bengaluru / Remote
@@ -101,7 +101,7 @@ export function AboutSection() {
                   </p>
                 </div>
                 <span className="rounded-lg bg-cyan-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-cyan-600 dark:text-cyan-300">
-                  Builder &amp; Founder
+                  Full-Stack Developer
                 </span>
               </div>
             </motion.div>

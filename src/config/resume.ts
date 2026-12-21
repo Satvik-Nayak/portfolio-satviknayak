@@ -55,11 +55,11 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       ]
     },
     {
-      "title": "SN Tech Solutions — Founder & Full-Stack Web Developer",
+      "title": "SN Tech Solutions — Founder & Lead Web Developer (Independent)",
       "dates": "2023 – Present",
       "bullets": [
-        "Built and deployed responsive business websites and client enquiry systems, translating business needs into live web apps.",
-        "Managed end-to-end delivery, client communication, site maintenance, and local IT infrastructure/networking projects."
+        "Built and deployed production client websites and enquiry workflows with Next.js, TypeScript and Cloudflare Pages/Workers.",
+        "Translated client requirements into responsive web apps; managed implementation, deployment, maintenance and improvements."
       ]
     }
   ],

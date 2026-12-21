@@ -95,7 +95,7 @@ export function ResumeSection({ standalone = false }: { standalone?: boolean }) 
           <div>
             <p className="resume-kicker">Resume</p>
             {standalone ? <h1 className="resume-page-heading">Professional resume</h1> : <h2 className="resume-page-heading">Professional resume</h2>}
-            <p className="resume-description">Choose an ATS-friendly layout, print it, or download the original one-page resume.</p>
+            <p className="resume-description">Choose an ATS-friendly layout, print it, or download the one-page resume.</p>
           </div>
           <div className="resume-actions">
             {standalone ? <button className="resume-primary" type="button" onClick={print}><Printer size={17} aria-hidden="true" /> Save as PDF / Print</button> : <Link className="resume-primary" href={`/resume?template=${template}`}><Eye size={17} aria-hidden="true" /> View &amp; save resume</Link>}
