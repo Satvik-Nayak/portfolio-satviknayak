@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { Activity, ExternalLink, FolderGit2, Github, RefreshCw, Star } from "lucide-react";
-import { fetchGitHubActivity, type GitHubActivityPayload } from "@/lib/github";
+import { fetchGitHubActivity, type GitHubActivityPayload, type GitHubRepo } from "@/lib/github";
+import { projects } from "@/config/projects";
 import { isGitHubPages } from "@/lib/hosting";
 import { siteConfig } from "@/config/site";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -10,6 +11,69 @@ import { Badge } from "@/components/ui/badge";
 
 function formatEventLabel(type: string) {
   return type.replace(/Event$/, "").replace(/([A-Z])/g, " $1").trim();
+}
+
+// Project summaries reviewed against the public repositories. GitHub metadata
+// remains the primary source; these descriptions fill in missing About fields.
+const publicRepositoryDetails: Record<string, { description: string; liveUrl?: string }> = {
+  flexifit: {
+    description: "Unified AI fitness platform with voice-guided workout and diet plans, real-time exercise tracking and AI yoga coaching. Built with Next.js, TensorFlow.js, Clerk, Convex, Vapi and Gemini.",
+  },
+  "portfolio-satviknayak": {
+    description: "Personal developer portfolio featuring project case studies, a résumé, business services and live GitHub activity, built with Next.js and TypeScript.",
+    liveUrl: "https://satvik-nayak.github.io/portfolio-satviknayak/",
+  },
+  "sn-tech-solutions": {
+    description: "Responsive business website with a technology service catalog, service enquiries and company information, built with Next.js and TypeScript.",
+    liveUrl: "https://www.sntechsolutions.in/",
+  },
+  "divine-stay": {
+    description: "Gokarna homestay website with property photos, immersive 360° tours, a local travel guide and direct WhatsApp booking enquiries.",
+    liveUrl: "https://divine-stay.pages.dev/",
+  },
+  "jayadev-construction-website": {
+    description: "Responsive website for Jayadeva Construction showcasing construction, structural engineering, interiors, projects and client enquiries in coastal Karnataka.",
+    liveUrl: "https://satvik-nayak.github.io/jayadev-construction-website/",
+  },
+  "modern-school-website-redesign-project": {
+    description: "Seven-page responsive school website redesign demonstration with academic information, admissions, searchable events and a demo enquiry form, built with HTML, CSS and JavaScript.",
+  },
+  "satvik-nayak": {
+    description: "GitHub profile README introducing Satvik Nayak, SN Tech Solutions and selected software and web development projects.",
+  },
+  divine: {
+    description: "Empty repository; no project files have been published yet.",
+  },
+};
+
+function safeWebsiteUrl(value?: string | null): string | undefined {
+  if (!value?.trim()) return undefined;
+  try {
+    const url = new URL(value.trim());
+    return (url.protocol === "https:" || url.protocol === "http:") && !url.username && !url.password
+      ? url.href
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function repositoryDetails(repo: GitHubRepo) {
+  const repoUrl = repo.html_url.replace(/\/+$/, "").toLowerCase();
+  const ownerPrefix = "https://github.com/satvik-nayak/";
+  const details = repoUrl.startsWith(ownerPrefix)
+    ? publicRepositoryDetails[repoUrl.slice(ownerPrefix.length)]
+    : undefined;
+  const project = projects.find(
+    (item) => item.githubUrl?.replace(/\/+$/, "").toLowerCase() === repoUrl
+  );
+  const liveUrl = safeWebsiteUrl(project?.liveDemoUrl || details?.liveUrl);
+  const homepage = safeWebsiteUrl(repo.homepage);
+  return {
+    description: repo.description?.trim() || details?.description || project?.description || "No project summary is available yet.",
+    website: liveUrl || (homepage && homepage.replace(/\/+$/, "").toLowerCase() !== repoUrl ? homepage : undefined),
+    isLiveDemo: Boolean(liveUrl),
+  };
 }
 
 export function GitHubActivitySection() {
@@ -52,7 +116,7 @@ export function GitHubActivitySection() {
           <SectionHeading
             eyebrow="09 / GitHub & Developer Activity"
             title="Live Open-Source & Public Repositories"
-            description="Fetched directly from the public GitHub API for github.com/Satvik-Nayak with caching and graceful error handling."
+            description="Explore my public repositories, project descriptions, live websites and recent GitHub activity."
             className="mb-6"
           />
 
@@ -135,36 +199,60 @@ export function GitHubActivitySection() {
             {/* Repositories */}
             {data.repos.length > 0 ? (
               <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {data.repos.map((repo) => (
-                  <a
-                    key={repo.id}
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-card group flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-cyan-500/40"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 font-display text-base font-bold group-hover:text-cyan-500">
-                          <FolderGit2 className="h-4 w-4 text-cyan-500" />
-                          {repo.name}
-                        </span>
-                        <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                      </div>
-                      <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                        {repo.description || "No repository description provided on GitHub."}
-                      </p>
-                    </div>
+                {data.repos.map((repo) => {
+                  const { description, website, isLiveDemo } = repositoryDetails(repo);
 
-                    <div className="mt-5 flex items-center justify-between border-t border-slate-200/80 pt-3 font-mono text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                      <span>{repo.language || "Repository"}</span>
-                      <span className="inline-flex items-center gap-1">
-                        <Star className="h-3.5 w-3.5 text-amber-400" />
-                        {repo.stargazers_count}
-                      </span>
-                    </div>
-                  </a>
-                ))}
+                  return (
+                    <article
+                      key={repo.id}
+                      className="glass-card group flex min-w-0 flex-col justify-between rounded-2xl p-6 transition hover:border-cyan-500/40"
+                    >
+                      <div>
+                        <h3 className="flex items-start gap-2 font-display text-base font-bold">
+                          <FolderGit2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-500" />
+                          <span className="min-w-0 break-words">{repo.name}</span>
+                        </h3>
+                        <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                          {description}
+                        </p>
+                      </div>
+
+                      <div className="mt-5">
+                        <div className="flex items-center justify-between gap-2 border-t border-slate-200/80 pt-3 font-mono text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                          <span>{repo.language || "Repository"}</span>
+                          <span className="inline-flex items-center gap-1">
+                            <Star className="h-3.5 w-3.5 text-amber-400" />
+                            {repo.stargazers_count}
+                          </span>
+                        </div>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          <a
+                            href={repo.html_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View ${repo.name} repository on GitHub`}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold transition hover:border-cyan-500 dark:border-slate-700"
+                          >
+                            <Github className="h-3.5 w-3.5" />
+                            GitHub
+                          </a>
+                          {website ? (
+                            <a
+                              href={website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open ${repo.name} ${isLiveDemo ? "live website" : "website"}`}
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-600 transition hover:bg-cyan-500/20 dark:text-cyan-300"
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" />
+                              {isLiveDemo ? "Live Website" : "Website"}
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             ) : (
               <p className="text-sm text-slate-500 dark:text-slate-400">
