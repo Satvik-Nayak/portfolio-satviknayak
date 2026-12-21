@@ -6,7 +6,7 @@ export interface ServiceCategory {
   services: string[];
 }
 
-export const companyProfile = /* cms:companyProfile:start */
+export const companyProfile = (/* cms:companyProfile:start */
 {
   "name": "SN Tech Solutions",
   "tagline": "Your Trusted Partner for Smart Technology Solutions.",
@@ -23,7 +23,7 @@ export const companyProfile = /* cms:companyProfile:start */
   "logoPlaceholderPath": "/images/sntech-logo-placeholder.svg",
   "description": "SN Tech Solutions is a technology services company committed to delivering reliable, innovative and customized IT solutions for individuals, businesses and organizations. Our services cover software development, IT infrastructure, security systems, networking, computer hardware and digital transformation."
 }
-/* cms:companyProfile:end */ as const;
+/* cms:companyProfile:end */) as const;
 
 export const serviceCategories: ServiceCategory[] = /* cms:serviceCategories:start */
 [

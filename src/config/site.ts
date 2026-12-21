@@ -1,4 +1,4 @@
-export const siteConfig = /* cms:siteConfig:start */
+export const siteConfig = (/* cms:siteConfig:start */
 {
   "name": "Satvik Nayak",
   "initials": "SN",
@@ -101,4 +101,4 @@ export const siteConfig = /* cms:siteConfig:start */
   },
   "galleryPaths": []
 }
-/* cms:siteConfig:end */ as const;
+/* cms:siteConfig:end */) as const;
