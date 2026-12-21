@@ -11,9 +11,9 @@ export function BlogTeaserSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading
-            eyebrow="Optional / Tech Notes"
+            eyebrow="Tech Notes"
             title="Engineering & Entrepreneurship Notes"
-            description="Editable article drafts sharing notes on full-stack AI workflows and running SN Tech Solutions."
+            description="Articles on software development, AI and technology entrepreneurship."
             className="mb-8"
           />
           <Link
@@ -34,11 +34,6 @@ export function BlogTeaserSection() {
             >
               <div className="flex items-center justify-between gap-2">
                 <Badge variant="purple">{article.category}</Badge>
-                {article.isEditableDraft ? (
-                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                    Editable Draft
-                  </span>
-                ) : null}
               </div>
               <h3 className="mt-3 font-display text-xl font-bold group-hover:text-cyan-500">
                 {article.title}

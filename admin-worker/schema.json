@@ -1,0 +1,509 @@
+{
+  "kind": "object",
+  "fields": {
+    "siteConfig": {
+      "kind": "object",
+      "fields": {
+        "name": {
+          "kind": "string"
+        },
+        "initials": {
+          "kind": "string"
+        },
+        "professionalTitle": {
+          "kind": "string"
+        },
+        "companyName": {
+          "kind": "string"
+        },
+        "designation": {
+          "kind": "string"
+        },
+        "location": {
+          "kind": "string"
+        },
+        "graduationYear": {
+          "kind": "string"
+        },
+        "preferredJobLocations": {
+          "kind": "array",
+          "item": {
+            "kind": "string"
+          }
+        },
+        "targetRoles": {
+          "kind": "array",
+          "item": {
+            "kind": "string"
+          }
+        },
+        "availability": {
+          "kind": "string"
+        },
+        "openToWorkText": {
+          "kind": "string"
+        },
+        "phone": {
+          "kind": "string"
+        },
+        "email": {
+          "kind": "string"
+        },
+        "links": {
+          "kind": "object",
+          "fields": {
+            "linkedin": {
+              "kind": "string"
+            },
+            "github": {
+              "kind": "string"
+            },
+            "companyWebsite": {
+              "kind": "string"
+            },
+            "whatsapp": {
+              "kind": "string"
+            }
+          }
+        },
+        "profileImagePath": {
+          "kind": "string"
+        },
+        "aboutImagePath": {
+          "kind": "string"
+        },
+        "founderImagePath": {
+          "kind": "string"
+        },
+        "resumePdfPath": {
+          "kind": "string"
+        },
+        "hero": {
+          "kind": "object",
+          "fields": {
+            "greeting": {
+              "kind": "string"
+            },
+            "tagline": {
+              "kind": "string"
+            },
+            "description": {
+              "kind": "string"
+            },
+            "typingRoles": {
+              "kind": "array",
+              "item": {
+                "kind": "string"
+              }
+            }
+          }
+        },
+        "about": {
+          "kind": "object",
+          "fields": {
+            "paragraphs": {
+              "kind": "array",
+              "item": {
+                "kind": "string"
+              }
+            },
+            "coreValues": {
+              "kind": "array",
+              "item": {
+                "kind": "object",
+                "fields": {
+                  "title": {
+                    "kind": "string"
+                  },
+                  "description": {
+                    "kind": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "education": {
+          "kind": "array",
+          "item": {
+            "kind": "object",
+            "fields": {
+              "degree": {
+                "kind": "string"
+              },
+              "institution": {
+                "kind": "string"
+              },
+              "university": {
+                "kind": "string"
+              },
+              "duration": {
+                "kind": "string"
+              },
+              "graduationBatch": {
+                "kind": "string"
+              },
+              "location": {
+                "kind": "string"
+              },
+              "areasOfStudy": {
+                "kind": "array",
+                "item": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "footer": {
+          "kind": "object",
+          "fields": {
+            "quote": {
+              "kind": "string"
+            }
+          }
+        },
+        "galleryPaths": {
+          "kind": "array",
+          "item": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "projects": {
+      "kind": "array",
+      "item": {
+        "kind": "object",
+        "fields": {
+          "slug": {
+            "kind": "string"
+          },
+          "title": {
+            "kind": "string"
+          },
+          "category": {
+            "kind": "string"
+          },
+          "filterTags": {
+            "kind": "array",
+            "item": {
+              "kind": "string"
+            }
+          },
+          "description": {
+            "kind": "string"
+          },
+          "techStack": {
+            "kind": "array",
+            "item": {
+              "kind": "string"
+            }
+          },
+          "additionalTech": {
+            "kind": "array",
+            "item": {
+              "kind": "string"
+            }
+          },
+          "highlights": {
+            "kind": "array",
+            "item": {
+              "kind": "string"
+            }
+          },
+          "githubUrl": {
+            "kind": "nullable"
+          },
+          "liveDemoUrl": {
+            "kind": "nullable"
+          },
+          "isLiveConfigured": {
+            "kind": "boolean"
+          },
+          "thumbnailPath": {
+            "kind": "string"
+          },
+          "caseStudy": {
+            "kind": "object",
+            "fields": {
+              "problemStatement": {
+                "kind": "string"
+              },
+              "solution": {
+                "kind": "string"
+              },
+              "architecture": {
+                "kind": "array",
+                "item": {
+                  "kind": "string"
+                }
+              },
+              "implementedFeatures": {
+                "kind": "array",
+                "item": {
+                  "kind": "string"
+                }
+              },
+              "proposedFeatures": {
+                "kind": "array",
+                "item": {
+                  "kind": "string"
+                }
+              },
+              "futureEnhancements": {
+                "kind": "array",
+                "item": {
+                  "kind": "string"
+                }
+              }
+            }
+          },
+          "galleryPaths": {
+            "kind": "array",
+            "item": {
+              "kind": "string"
+            }
+          }
+        }
+      }
+    },
+    "blogArticles": {
+      "kind": "array",
+      "item": {
+        "kind": "object",
+        "fields": {
+          "slug": {
+            "kind": "string"
+          },
+          "title": {
+            "kind": "string"
+          },
+          "category": {
+            "kind": "string"
+          },
+          "summary": {
+            "kind": "string"
+          },
+          "isEditableDraft": {
+            "kind": "boolean"
+          },
+          "sections": {
+            "kind": "array",
+            "item": {
+              "kind": "object",
+              "fields": {
+                "heading": {
+                  "kind": "string"
+                },
+                "body": {
+                  "kind": "string"
+                }
+              }
+            }
+          },
+          "galleryPaths": {
+            "kind": "array",
+            "item": {
+              "kind": "string"
+            }
+          }
+        }
+      }
+    },
+    "experiences": {
+      "kind": "array",
+      "item": {
+        "kind": "object",
+        "fields": {
+          "id": {
+            "kind": "string"
+          },
+          "role": {
+            "kind": "string"
+          },
+          "organization": {
+            "kind": "string"
+          },
+          "duration": {
+            "kind": "string"
+          },
+          "location": {
+            "kind": "string"
+          },
+          "type": {
+            "kind": "string"
+          },
+          "responsibilities": {
+            "kind": "array",
+            "item": {
+              "kind": "string"
+            }
+          },
+          "technologies": {
+            "kind": "array",
+            "item": {
+              "kind": "string"
+            }
+          }
+        }
+      }
+    },
+    "workshopsAndLearning": {
+      "kind": "array",
+      "item": {
+        "kind": "object",
+        "fields": {
+          "id": {
+            "kind": "string"
+          },
+          "title": {
+            "kind": "string"
+          },
+          "category": {
+            "kind": "string"
+          },
+          "issuingOrganizationPlaceholder": {
+            "kind": "string"
+          },
+          "datePlaceholder": {
+            "kind": "string"
+          },
+          "certificateImagePlaceholder": {
+            "kind": "string"
+          },
+          "notes": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "companyProfile": {
+      "kind": "object",
+      "fields": {
+        "name": {
+          "kind": "string"
+        },
+        "tagline": {
+          "kind": "string"
+        },
+        "founded": {
+          "kind": "string"
+        },
+        "founderAndCeo": {
+          "kind": "string"
+        },
+        "businessType": {
+          "kind": "string"
+        },
+        "industry": {
+          "kind": "string"
+        },
+        "headquarters": {
+          "kind": "string"
+        },
+        "serviceCoverage": {
+          "kind": "string"
+        },
+        "website": {
+          "kind": "string"
+        },
+        "email": {
+          "kind": "string"
+        },
+        "phone": {
+          "kind": "string"
+        },
+        "alternatePhone": {
+          "kind": "string"
+        },
+        "logoPlaceholderPath": {
+          "kind": "string"
+        },
+        "description": {
+          "kind": "string"
+        }
+      }
+    },
+    "serviceCategories": {
+      "kind": "array",
+      "item": {
+        "kind": "object",
+        "fields": {
+          "id": {
+            "kind": "string"
+          },
+          "title": {
+            "kind": "string"
+          },
+          "iconName": {
+            "kind": "string"
+          },
+          "description": {
+            "kind": "string"
+          },
+          "services": {
+            "kind": "array",
+            "item": {
+              "kind": "string"
+            }
+          }
+        }
+      }
+    },
+    "skillCategories": {
+      "kind": "array",
+      "item": {
+        "kind": "object",
+        "fields": {
+          "id": {
+            "kind": "string"
+          },
+          "title": {
+            "kind": "string"
+          },
+          "subtitle": {
+            "kind": "string"
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "object",
+              "fields": {
+                "name": {
+                  "kind": "string"
+                },
+                "usage": {
+                  "kind": "string"
+                },
+                "iconSlug": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "repositoryProfiles": {
+      "kind": "array",
+      "item": {
+        "kind": "object",
+        "fields": {
+          "repoName": {
+            "kind": "string"
+          },
+          "description": {
+            "kind": "string"
+          },
+          "liveUrl": {
+            "kind": "string"
+          },
+          "overrideDescription": {
+            "kind": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

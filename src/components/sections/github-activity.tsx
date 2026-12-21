@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Activity, ExternalLink, FolderGit2, Github, RefreshCw, Star } from "lucide-react";
 import { fetchGitHubActivity, type GitHubActivityPayload, type GitHubRepo } from "@/lib/github";
 import { projects } from "@/config/projects";
+import { repositoryProfiles } from "@/config/repositories";
 import { isGitHubPages } from "@/lib/hosting";
 import { siteConfig } from "@/config/site";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -15,36 +16,6 @@ function formatEventLabel(type: string) {
 
 // Project summaries reviewed against the public repositories. GitHub metadata
 // remains the primary source; these descriptions fill in missing About fields.
-const publicRepositoryDetails: Record<string, { description: string; liveUrl?: string }> = {
-  flexifit: {
-    description: "Unified AI fitness platform with voice-guided workout and diet plans, real-time exercise tracking and AI yoga coaching. Built with Next.js, TensorFlow.js, Clerk, Convex, Vapi and Gemini.",
-  },
-  "portfolio-satviknayak": {
-    description: "Personal developer portfolio featuring project case studies, a résumé, business services and live GitHub activity, built with Next.js and TypeScript.",
-    liveUrl: "https://satvik-nayak.github.io/portfolio-satviknayak/",
-  },
-  "sn-tech-solutions": {
-    description: "Responsive business website with a technology service catalog, service enquiries and company information, built with Next.js and TypeScript.",
-    liveUrl: "https://www.sntechsolutions.in/",
-  },
-  "divine-stay": {
-    description: "Gokarna homestay website with property photos, immersive 360° tours, a local travel guide and direct WhatsApp booking enquiries.",
-    liveUrl: "https://divine-stay.pages.dev/",
-  },
-  "jayadev-construction-website": {
-    description: "Responsive website for Jayadeva Construction showcasing construction, structural engineering, interiors, projects and client enquiries in coastal Karnataka.",
-    liveUrl: "https://satvik-nayak.github.io/jayadev-construction-website/",
-  },
-  "modern-school-website-redesign-project": {
-    description: "Seven-page responsive school website redesign demonstration with academic information, admissions, searchable events and a demo enquiry form, built with HTML, CSS and JavaScript.",
-  },
-  "satvik-nayak": {
-    description: "GitHub profile README introducing Satvik Nayak, SN Tech Solutions and selected software and web development projects.",
-  },
-  divine: {
-    description: "Empty repository; no project files have been published yet.",
-  },
-};
 
 function safeWebsiteUrl(value?: string | null): string | undefined {
   if (!value?.trim()) return undefined;
@@ -62,7 +33,7 @@ function repositoryDetails(repo: GitHubRepo) {
   const repoUrl = repo.html_url.replace(/\/+$/, "").toLowerCase();
   const ownerPrefix = "https://github.com/satvik-nayak/";
   const details = repoUrl.startsWith(ownerPrefix)
-    ? publicRepositoryDetails[repoUrl.slice(ownerPrefix.length)]
+    ? repositoryProfiles.find((item) => item.repoName.toLowerCase() === repoUrl.slice(ownerPrefix.length))
     : undefined;
   const project = projects.find(
     (item) => item.githubUrl?.replace(/\/+$/, "").toLowerCase() === repoUrl
@@ -70,7 +41,7 @@ function repositoryDetails(repo: GitHubRepo) {
   const liveUrl = safeWebsiteUrl(project?.liveDemoUrl || details?.liveUrl);
   const homepage = safeWebsiteUrl(repo.homepage);
   return {
-    description: repo.description?.trim() || details?.description || project?.description || "No project summary is available yet.",
+    description: (details?.overrideDescription ? details.description : repo.description?.trim()) || details?.description || project?.description || "No project summary is available yet.",
     website: liveUrl || (homepage && homepage.replace(/\/+$/, "").toLowerCase() !== repoUrl ? homepage : undefined),
     isLiveDemo: Boolean(liveUrl),
   };

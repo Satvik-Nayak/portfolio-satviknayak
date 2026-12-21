@@ -131,6 +131,15 @@ export function AboutSection() {
             </div>
           </div>
         </div>
+        {siteConfig.galleryPaths.length > 0 && (
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {(siteConfig.galleryPaths as readonly string[]).map((path, idx) => (
+              <a href={publicAsset(path)} key={path + idx} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden rounded-2xl glass-card">
+                <Image src={publicAsset(path)} alt={`Portfolio gallery photo ${idx + 1}`} fill className="object-cover" />
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

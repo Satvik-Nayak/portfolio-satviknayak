@@ -82,12 +82,7 @@ export default async function ProjectDetailPage({
                 <Github className="h-4 w-4" />
                 View Source on GitHub
               </a>
-            ) : (
-              <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                <Github className="h-4 w-4" />
-                GitHub Repo Link Configurable in src/config/projects.ts
-              </span>
-            )}
+            ) : null}
 
             {project.liveDemoUrl ? (
               <a
@@ -99,12 +94,7 @@ export default async function ProjectDetailPage({
                 <ExternalLink className="h-4 w-4" />
                 Open Live Website
               </a>
-            ) : (
-              <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                <ExternalLink className="h-4 w-4" />
-                Live Demo Link Configurable in src/config/projects.ts
-              </span>
-            )}
+            ) : null}
           </div>
         </div>
 
@@ -119,6 +109,19 @@ export default async function ProjectDetailPage({
             />
           </div>
         </div>
+
+        {project.galleryPaths?.length ? (
+          <section className="mt-8">
+            <h2 className="mb-4 font-display text-xl font-bold">Project photos</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {project.galleryPaths.map((path, index) => (
+                <a key={path + index} href={publicAsset(path)} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden rounded-2xl glass-card">
+                  <Image src={publicAsset(path)} alt={`${project.title} photo ${index + 1}`} fill className="object-cover" />
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {/* Technology Stack */}
         <section className="glass-card mt-8 rounded-3xl p-7">

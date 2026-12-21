@@ -1,6 +1,6 @@
 "use client";
 
-import { isGitHubPages, publicAsset } from "@/lib/hosting";
+import { publicAsset } from "@/lib/hosting";
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -126,11 +126,11 @@ export function ExperienceSection() {
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
                 className="glass-card flex flex-col overflow-hidden rounded-2xl"
               >
-                {!isGitHubPages && (
+                {!item.certificateImagePlaceholder.includes("placeholder-certificate") && (
                   <div className="relative aspect-[16/10] w-full bg-slate-900">
                     <Image
                       src={publicAsset(item.certificateImagePlaceholder)}
-                      alt={`${item.title} certificate placeholder`}
+                      alt={`${item.title} certificate`}
                       fill
                       className="object-cover"
                     />
@@ -148,8 +148,8 @@ export function ExperienceSection() {
                   </p>
                   {!isGitHubPages && (
                     <div className="mt-auto space-y-1 border-t border-slate-200/80 pt-3 font-mono text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                      <p>Issuer: {item.issuingOrganizationPlaceholder}</p>
-                      <p>Date: {item.datePlaceholder}</p>
+                      {!item.issuingOrganizationPlaceholder.startsWith("[Editable:") && item.issuingOrganizationPlaceholder && <p>Issuer: {item.issuingOrganizationPlaceholder}</p>}
+                      {!item.datePlaceholder.startsWith("[Editable:") && item.datePlaceholder && <p>Date: {item.datePlaceholder}</p>}
                     </div>
                   )}
                 </div>

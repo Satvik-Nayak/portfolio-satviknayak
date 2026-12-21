@@ -42,6 +42,7 @@ export function Footer() {
               <li><Link href="/#services" className="hover:text-cyan-500">Services</Link></li>
               <li><Link href="/resume" className="hover:text-cyan-500">ATS Resume</Link></li>
               <li><Link href="/blog" className="hover:text-cyan-500">Tech Notes</Link></li>
+              <li><a href="https://portfolio-admin.satviknayak63.workers.dev/" className="hover:text-cyan-500" rel="nofollow">Owner Login</a></li>
               <li><Link href="/#contact" className="hover:text-cyan-500">Contact</Link></li>
             </ul>
           </div>

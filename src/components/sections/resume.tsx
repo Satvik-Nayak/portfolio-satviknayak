@@ -1,6 +1,6 @@
 "use client";
 
-import { isGitHubPages, publicAsset } from "@/lib/hosting";
+import { publicAsset } from "@/lib/hosting";
 import React from "react";
 import Link from "next/link";
 import { Download, Eye, FileText, Printer } from "lucide-react";
@@ -34,7 +34,7 @@ export function ResumeSection() {
               <Eye className="h-4 w-4 text-cyan-500" />
               <span>View Resume</span>
             </Link>
-            {!isGitHubPages && (
+            {siteConfig.resumePdfPath && (
               <a
                 href={publicAsset(siteConfig.resumePdfPath)}
                 download
@@ -70,7 +70,7 @@ export function ResumeSection() {
             <div className="space-y-1 text-xs text-slate-600 sm:text-right dark:text-slate-300">
               <p>{siteConfig.email}</p>
               <p>{siteConfig.phone}</p>
-              <p>linkedin.com/in/satvikankola · github.com/Satvik-Nayak</p>
+              <p>{siteConfig.links.linkedin.replace(/^https?:\/\//, "")} · {siteConfig.links.github.replace(/^https?:\/\//, "")}</p>
             </div>
           </div>
 
@@ -153,13 +153,6 @@ export function ResumeSection() {
             </div>
           </div>
 
-          {!isGitHubPages && (
-            <p className="no-print mt-6 border-t border-slate-200/80 pt-4 font-mono text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
-              Configurable PDF path: <code>{siteConfig.resumePdfPath}</code> (place your exported PDF at{" "}
-              <code>public{siteConfig.resumePdfPath}</code> or update <code>siteConfig.resumePdfPath</code> in{" "}
-              <code>src/config/site.ts</code>).
-            </p>
-          )}
         </div>
       </div>
     </section>

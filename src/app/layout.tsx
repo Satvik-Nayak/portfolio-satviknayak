@@ -32,8 +32,7 @@ export const metadata: Metadata = {
     default: `${siteConfig.name} | Software Developer, CSE Engineer & Founder of SN Tech Solutions`,
     template: `%s | ${siteConfig.name}`,
   },
-  description:
-    "Portfolio of Satvik Nayak — Computer Science Engineer (2026), Software Developer, AI enthusiast, and Founder & CEO of SN Tech Solutions. Open to Software Engineer & Graduate Engineer Trainee roles in Bengaluru and Remote.",
+  description: siteConfig.hero.description,
   keywords: [
     "Satvik Nayak",
     "Satvik Nayak Ankola",
@@ -83,7 +82,7 @@ export default function RootLayout({
     url: siteUrl,
     email: siteConfig.email,
     telephone: siteConfig.phone,
-    jobTitle: "Software Developer & Founder & CEO",
+    jobTitle: siteConfig.professionalTitle,
     worksFor: {
       "@type": "Organization",
       name: companyProfile.name,
@@ -91,7 +90,7 @@ export default function RootLayout({
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: "Anjuman Institute of Technology and Management, Bhatkal",
+      name: siteConfig.education[0].institution,
     },
     address: {
       "@type": "PostalAddress",
@@ -136,11 +135,11 @@ export default function RootLayout({
       <body className="min-h-screen transition-colors duration-300">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }}
         />
         <ThemeProvider>{children}</ThemeProvider>
       </body>

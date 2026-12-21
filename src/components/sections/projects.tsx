@@ -17,7 +17,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-const FILTER_OPTIONS = ["All", "AI", "Full-Stack", "Software", "Database", "Business"];
+const FILTER_OPTIONS = ["All", ...Array.from(new Set(projects.flatMap((project) => project.filterTags))).filter((tag) => tag !== "All")];
 
 export function ProjectsSection() {
   const [selectedFilter, setSelectedFilter] = useState("All");
@@ -43,7 +43,7 @@ export function ProjectsSection() {
         <SectionHeading
           eyebrow="05 / Featured Projects"
           title="Selected Engineering & Digital Products"
-          description="Practical full-stack, database, AI-powered, and business web solutions with honest documentation and configurable links."
+          description="Practical full-stack, database, AI-powered, and business web solutions with project case studies and available live demonstrations."
         />
 
         {/* Search & Filter Controls */}
@@ -166,15 +166,7 @@ export function ProjectsSection() {
                         <Github className="h-3.5 w-3.5" />
                         <span>GitHub</span>
                       </a>
-                    ) : (
-                      <span
-                        title="Configure githubUrl in src/config/projects.ts"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-slate-300 px-3.5 py-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
-                      >
-                        <Github className="h-3.5 w-3.5" />
-                        <span>Repo Link Configurable</span>
-                      </span>
-                    )}
+                    ) : null}
 
                     {project.liveDemoUrl ? (
                       <a
@@ -186,15 +178,7 @@ export function ProjectsSection() {
                         <ExternalLink className="h-3.5 w-3.5" />
                         <span>Live Website</span>
                       </a>
-                    ) : (
-                      <span
-                        title="Configure liveDemoUrl in src/config/projects.ts"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-slate-300 px-3.5 py-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        <span>Demo Link Configurable</span>
-                      </span>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </motion.article>

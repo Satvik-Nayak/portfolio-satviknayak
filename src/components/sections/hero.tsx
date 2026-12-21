@@ -43,7 +43,7 @@ function useTypingCycle(words: readonly string[]) {
     return () => clearTimeout(timer);
   }, [subIndex, index, deleting, words]);
 
-  return words[index].slice(0, subIndex);
+  return (words[index] || "").slice(0, subIndex);
 }
 
 export function HeroSection() {
@@ -74,7 +74,7 @@ export function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
             </span>
-            <span>Open to Work · Software Engineer / GET (Bengaluru &amp; Remote)</span>
+            <span>{siteConfig.openToWorkText}</span>
           </div>
 
           <p className="font-mono text-sm font-medium text-cyan-600 dark:text-cyan-400">
@@ -82,7 +82,7 @@ export function HeroSection() {
           </p>
 
           <h1 className="mt-2 font-display text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-            <span className="text-gradient">SATVIK NAYAK</span>
+            <span className="text-gradient">{siteConfig.name.toUpperCase()}</span>
           </h1>
 
           {/* Typing Cycle */}
