@@ -155,20 +155,6 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       "bullets": [
         "Developed role-based login, student attendance tracking, database integration and automated reporting."
       ]
-    },
-    {
-      "title": "Modern School Website Redesign",
-      "technologies": "HTML, CSS, JavaScript",
-      "bullets": [
-        "Built a seven-page responsive demonstration with academic information, admissions, searchable events and an enquiry form. GitHub: https://github.com/Satvik-Nayak/Modern-School-Website-Redesign-Project"
-      ]
-    },
-    {
-      "title": "Additional Academic Projects",
-      "technologies": "C, Python, MongoDB, GPS/GSM, Android/Kotlin",
-      "bullets": [
-        "Student record management with C file handling; Python/MongoDB car rental application; microcontroller-based accident detection and notification prototype; Android UI mini-projects."
-      ]
     }
   ],
   "educationEntries": [
