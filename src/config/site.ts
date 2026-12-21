@@ -30,7 +30,7 @@ export const siteConfig = (/* cms:siteConfig:start */
   "profileImagePath": "/images/satvik-studio-hero.jpg",
   "aboutImagePath": "/images/satvik-studio-about.jpg",
   "founderImagePath": "/images/satvik-studio-founder.jpg",
-  "resumePdfPath": "",
+  "resumePdfPath": "/resume/Satvik_Nayak_Resume_1Page.pdf",
   "hero": {
     "greeting": "Hello, I'm",
     "tagline": "I build websites and software from Ankola.",

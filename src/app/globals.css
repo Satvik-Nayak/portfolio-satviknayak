@@ -152,6 +152,15 @@ html.dark :is([class~="dark:bg-[#05070e]/80"], [class~="dark:bg-[#04060c]"], [cl
 .ats-sheet li { margin:0; }
 .ats-sheet .ats-skill-list { padding-left:1.05em; }
 .ats-entry { margin:.12em 0 .2em; break-inside:avoid; }
+.ats-entry-heading { display:flex; align-items:baseline; justify-content:space-between; gap:3px 12px; }
+.ats-entry-heading h4 { min-width:0; }
+.ats-entry-links,.ats-entry-date { white-space:nowrap; flex-shrink:0; font-size:.86em; text-align:right; }
+.ats-entry-links { margin-left:auto !important; }
+.ats-project-tech { font-size:.92em; font-style:italic; line-height:1.25; }
+@media screen and (max-width:460px) {
+  .ats-entry-heading { flex-wrap:wrap; }
+  .ats-entry-links,.ats-entry-date { margin-left:auto; }
+}
 .ats-modern .ats-document-header { text-align:left; padding-bottom:.75em; border-bottom:2px solid #29323d; }
 .ats-modern .ats-document-header h2 { text-transform:none; color:#1e293b; }
 .ats-modern .ats-heading { color:#1e293b; text-transform:none; border-bottom:1px solid #8a929c; font-size:1.12em; }

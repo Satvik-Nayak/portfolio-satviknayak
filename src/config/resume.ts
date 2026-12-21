@@ -99,17 +99,11 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       ]
     },
     {
-      "title": "College Management System",
-      "technologies": "React.js, Node.js, MySQL",
+      "title": "Full-Stack & Database Academic Systems",
+      "technologies": "",
       "bullets": [
-        "Academic portal with student records, role-based access, reporting, and admin dashboard."
-      ]
-    },
-    {
-      "title": "TransRent – Vehicle Rental System",
-      "technologies": "Java, MySQL, HTML/CSS",
-      "bullets": [
-        "Vehicle search, comparison, auth, booking, availability tracking, and inventory workflows."
+        "College Management System (React.js, Node.js, MySQL): Academic portal with student records, role-based access, reporting, and admin dashboard.",
+        "TransRent – Vehicle Rental System (Java, MySQL, HTML/CSS): Vehicle search, comparison, auth, booking, availability tracking, and inventory workflows."
       ]
     }
   ],
