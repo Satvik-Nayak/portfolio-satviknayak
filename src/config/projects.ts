@@ -51,7 +51,7 @@ export const projects: ProjectItem[] = [
       "Modern responsive user interface",
       "Computer vision and exercise tracking concepts",
     ],
-    githubUrl: null, // Configure repository URL when public
+    githubUrl: "https://github.com/Satvik-Nayak/Flexifit",
     liveDemoUrl: "https://project-flexit.vercel.app",
     isLiveConfigured: true,
     thumbnailPath: "/images/projects/flexifit.jpg",
