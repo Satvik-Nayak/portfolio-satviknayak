@@ -1,159 +1,92 @@
 "use client";
 
-import { publicAsset } from "@/lib/hosting";
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { Download, Eye, FileText, Printer } from "lucide-react";
+import { Download, Eye, Printer } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { skillCategories } from "@/config/skills";
-import { projects } from "@/config/projects";
-import { experiences } from "@/config/experience";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { resumeConfig } from "@/config/resume";
+import { publicAsset } from "@/lib/hosting";
 
-export function ResumeSection() {
-  const handlePrint = () => {
-    window.print();
-  };
+export type ResumeTemplate = "classic" | "modern";
 
+type TextBlock = { readonly title: string; readonly bullets: readonly string[] };
+function Bullets({ bullets }: { bullets: readonly string[] }) {
+  const entries = bullets.filter((item) => item.trim());
+  return entries.length ? <ul>{entries.map((item, i) => <li key={i}>{item}</li>)}</ul> : null;
+}
+function ResumeBlock({ entry, detail }: { entry: TextBlock; detail: string }) {
+  return <div className="ats-entry"><h4>{entry.title}{detail && <> | <span>{detail}</span></>}</h4><Bullets bullets={entry.bullets} /></div>;
+}
+function ResumeHeading({ children }: { children: React.ReactNode }) {
+  return <h3 className="ats-heading">{children}</h3>;
+}
+
+export function ResumeDocument({ template }: { template: ResumeTemplate }) {
+  const r = resumeConfig;
+  const links = [r.linkedinUrl, r.githubUrl].filter(Boolean);
+  const contact = [r.location, r.phone, r.email].filter(Boolean);
   return (
-    <section id="resume" className="relative py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading
-            eyebrow="08 / ATS Digital Resume"
-            title="Curriculum Vitae & Candidate Summary"
-            description="View or print my résumé for Software Engineer and Graduate Engineer Trainee roles."
-            className="mb-6"
-          />
+    <article className={`ats-sheet ats-${template}`} aria-label={`${r.name} résumé`}>
+      <header className="ats-document-header">
+        <h2>{r.name}</h2>
+        <p>{contact.join(" | ")}</p>
+        {links.length > 0 && <p className="ats-links">{links.map((url, i) => <React.Fragment key={url}>{i > 0 && " | "}<a href={url}>{url.replace(/^https?:\/\//, "")}</a></React.Fragment>)}</p>}
+      </header>
+      {r.summary && <section><ResumeHeading>Professional Summary</ResumeHeading><p>{r.summary}</p></section>}
+      {r.technicalSkills.length > 0 && <section><ResumeHeading>Technical Skills</ResumeHeading><ul className="ats-skill-list">{r.technicalSkills.map((item, i) => <li key={i}><strong>{item.category}:</strong> {item.details}</li>)}</ul></section>}
+      {r.experienceEntries.length > 0 && <section><ResumeHeading>Internship &amp; Professional Experience</ResumeHeading>{r.experienceEntries.map((item, i) => <ResumeBlock key={i} entry={item} detail={item.dates} />)}</section>}
+      {r.projectEntries.length > 0 && <section><ResumeHeading>Projects</ResumeHeading>{r.projectEntries.map((item, i) => <ResumeBlock key={i} entry={item} detail={item.technologies} />)}</section>}
+      {r.educationEntries.length > 0 && <section><ResumeHeading>Education</ResumeHeading><ul className="ats-education">{r.educationEntries.map((item, i) => <li key={i}><strong>{item.degree}</strong> – {item.institution}{item.dates && <> | {item.dates}</>}</li>)}</ul></section>}
+      {r.certifications.length > 0 && <section><ResumeHeading>Certifications</ResumeHeading><Bullets bullets={r.certifications} /></section>}
+      {r.languages.length > 0 && <section><ResumeHeading>Languages</ResumeHeading><p>{r.languages.join(", ")}</p></section>}
+    </article>
+  );
+}
 
-          <div className="no-print mb-10 flex flex-wrap gap-2.5">
-            <Link
-              href="/resume"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-xs font-semibold transition hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-900/80"
-            >
-              <Eye className="h-4 w-4 text-cyan-500" />
-              <span>View Resume</span>
-            </Link>
-            {siteConfig.resumePdfPath && (
-              <a
-                href={publicAsset(siteConfig.resumePdfPath)}
-                download
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-blue-500/20 transition hover:opacity-95"
-              >
-                <Download className="h-4 w-4" />
-                <span>Download Resume PDF</span>
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-xs font-semibold transition hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-900/80"
-            >
-              <Printer className="h-4 w-4 text-cyan-500" />
-              <span>Print Resume</span>
-            </button>
+export function ResumeSection({ standalone = false }: { standalone?: boolean }) {
+  const [template, setTemplate] = useState<ResumeTemplate>(() => resumeConfig.defaultTemplate === "modern" ? "modern" : "classic");
+  const [loaded, setLoaded] = useState(false);
+  React.useEffect(() => {
+    if (standalone) {
+      const requested = new URLSearchParams(window.location.search).get("template");
+      if (requested === "classic" || requested === "modern") setTemplate(requested);
+    }
+    setLoaded(true);
+  }, [standalone]);
+  const choose = (next: ResumeTemplate) => {
+    setTemplate(next);
+    if (standalone && loaded) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("template", next);
+      window.history.replaceState(null, "", url);
+    }
+  };
+  const print = () => {
+    const previous = document.title;
+    document.title = `${resumeConfig.name} - Resume - ${template === "classic" ? "Classic" : "Modern"}`;
+    window.print();
+    document.title = previous;
+  };
+  return (
+    <section id="resume" className={`resume-area ${standalone ? "resume-standalone" : ""}`}>
+      <div className="resume-container">
+        <div className="no-print resume-intro">
+          <div>
+            <p className="resume-kicker">Résumé</p>
+            {standalone ? <h1 className="resume-page-heading">Professional résumé</h1> : <h2 className="resume-page-heading">Professional résumé</h2>}
+            <p className="resume-description">Two ATS-friendly, single-column templates. Choose a layout and save a text-based PDF.</p>
+          </div>
+          <div className="resume-actions">
+            {standalone ? <button className="resume-primary" type="button" onClick={print}><Printer size={17} aria-hidden="true" /> Save as PDF / Print</button> : <Link className="resume-primary" href={`/resume?template=${template}`}><Eye size={17} aria-hidden="true" /> View &amp; save résumé</Link>}
+            {siteConfig.resumePdfPath && <a className="resume-secondary" href={publicAsset(siteConfig.resumePdfPath)} download><Download size={17} aria-hidden="true" /> Uploaded PDF</a>}
           </div>
         </div>
-
-        {/* ATS Resume Sheet Preview */}
-        <div className="glass-card print-reset rounded-3xl p-7 sm:p-10">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200/80 pb-6 dark:border-slate-800">
-            <div>
-              <h3 className="font-display text-2xl font-bold">{siteConfig.name}</h3>
-              <p className="mt-1 text-sm font-medium text-cyan-600 dark:text-cyan-400">
-                {siteConfig.professionalTitle}
-              </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                {siteConfig.location} · Preferred: {siteConfig.preferredJobLocations.join(" / ")}
-              </p>
-            </div>
-            <div className="space-y-1 text-xs text-slate-600 sm:text-right dark:text-slate-300">
-              <p>{siteConfig.email}</p>
-              <p>{siteConfig.phone}</p>
-              <p>{siteConfig.links.linkedin.replace(/^https?:\/\//, "")} · {siteConfig.links.github.replace(/^https?:\/\//, "")}</p>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-8 lg:grid-cols-2">
-            <div className="space-y-6">
-              <div>
-                <h4 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-                  <FileText className="h-3.5 w-3.5" />
-                  Career Objective
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Computer Science and Engineering (2026) student and technology entrepreneur seeking Software Engineer, Software Developer, or Graduate Engineer Trainee roles in Bengaluru or remote teams to build scalable full-stack and AI-powered applications.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-                  Education
-                </h4>
-                {siteConfig.education.map((edu) => (
-                  <div key={edu.degree} className="mt-2 text-sm">
-                    <p className="font-semibold">{edu.degree}</p>
-                    <p className="text-slate-600 dark:text-slate-300">
-                      {edu.institution} ({edu.university}) · {edu.duration}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div>
-                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-                  Entrepreneurial &amp; Internship Experience
-                </h4>
-                <div className="mt-2 space-y-3 text-sm">
-                  {experiences.map((exp) => (
-                    <div key={exp.id}>
-                      <p className="font-semibold">
-                        {exp.role} — {exp.organization}{" "}
-                        <span className="font-normal text-slate-500">({exp.duration})</span>
-                      </p>
-                      <p className="text-xs text-slate-600 dark:text-slate-400">
-                        {exp.responsibilities.slice(0, 2).join(" ")}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <div>
-                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-                  Technical Skills
-                </h4>
-                <div className="mt-2 space-y-2 text-xs text-slate-600 dark:text-slate-300">
-                  {skillCategories.slice(0, 7).map((cat) => (
-                    <p key={cat.id}>
-                      <strong className="text-slate-800 dark:text-slate-100">{cat.title}:</strong>{" "}
-                      {cat.items.map((i) => i.name).join(", ")}
-                    </p>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-                  Key Projects
-                </h4>
-                <ul className="mt-2 space-y-2 text-sm">
-                  {projects.map((p) => (
-                    <li key={p.slug}>
-                      <p className="font-semibold">{p.title}</p>
-                      <p className="text-xs text-slate-600 dark:text-slate-400">
-                        {p.techStack.join(", ")} — {p.description}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-
+        <div className="no-print resume-template-control" aria-label="Résumé template">
+          <button type="button" className="resume-template" aria-pressed={template === "classic"} onClick={() => choose("classic")}><span className="resume-template-name">Classic</span><span className="resume-template-sub">Navy headings · serif</span></button>
+          <button type="button" className="resume-template" aria-pressed={template === "modern"} onClick={() => choose("modern")}><span className="resume-template-name">Modern</span><span className="resume-template-sub">Clean · sans-serif</span></button>
+          {standalone && <p className="resume-print-hint">Select Save as PDF in your browser’s print dialog. Turn off browser headers and footers.</p>}
         </div>
+        <ResumeDocument template={template} />
       </div>
     </section>
   );

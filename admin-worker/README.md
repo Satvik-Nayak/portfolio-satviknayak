@@ -13,3 +13,8 @@ The Worker uses D1 for password hashes, hashed sessions, login throttling and en
 Published photos are resized by the editor to a maximum 1800 pixels and committed into public/uploads. Removing a photo from a page removes its reference; prior Git history and previously uploaded files remain in the repository for recovery. No private or sensitive images should be uploaded to the public portfolio.
 
 The Worker source is included in admin-worker/worker.mjs. Frontend and core sources are included separately; regenerate the bundled Worker by placing SCHEMA, HTML, CSS and JS constants from schema.json, index.html, style.css and app.js before the core module. Do not add any secret values to the source. 
+
+
+## Résumé templates
+
+The ATS résumé templates section edits the marked `resumeConfig` literal in `src/config/resume.ts`. Classic uses the uploaded résumé’s navy serif layout; Modern uses a clean sans-serif layout. Both use the same editable content and print to selectable-text PDF. The default design can be selected in the editor. The résumé contact details are independent of the website profile, and the existing optional PDF upload is unchanged. Publish changes to update both designs.

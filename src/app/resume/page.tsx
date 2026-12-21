@@ -9,14 +9,14 @@ import { ResumeSection } from "@/components/sections/resume";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "ATS-friendly digital resume for Satvik Nayak — Computer Science Engineer (2026), Software Developer, and Founder & CEO of SN Tech Solutions.",
+    "ATS-friendly digital resume for Satvik Nayak — Software Developer and Information Science Engineering graduate (2026).",
 };
 
 export default function ResumePage() {
   return (
     <>
       <Navbar />
-      <main className="pt-20">
+      <main className="resume-print-main pt-20">
         <div className="no-print mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
           <Link
             href="/"
@@ -26,9 +26,10 @@ export default function ResumePage() {
             Back to Portfolio
           </Link>
         </div>
-        <ResumeSection />
+        <ResumeSection standalone />
       </main>
       <Footer />
     </>
   );
 }
+

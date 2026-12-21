@@ -504,6 +504,118 @@
           }
         }
       }
+    },
+    "resumeConfig": {
+      "kind": "object",
+      "fields": {
+        "name": {
+          "kind": "string"
+        },
+        "location": {
+          "kind": "string"
+        },
+        "phone": {
+          "kind": "string"
+        },
+        "email": {
+          "kind": "string"
+        },
+        "linkedinUrl": {
+          "kind": "string"
+        },
+        "githubUrl": {
+          "kind": "string"
+        },
+        "defaultTemplate": {
+          "kind": "string"
+        },
+        "summary": {
+          "kind": "string"
+        },
+        "technicalSkills": {
+          "kind": "array",
+          "item": {
+            "kind": "object",
+            "fields": {
+              "category": {
+                "kind": "string"
+              },
+              "details": {
+                "kind": "string"
+              }
+            }
+          }
+        },
+        "experienceEntries": {
+          "kind": "array",
+          "item": {
+            "kind": "object",
+            "fields": {
+              "title": {
+                "kind": "string"
+              },
+              "dates": {
+                "kind": "string"
+              },
+              "bullets": {
+                "kind": "array",
+                "item": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "projectEntries": {
+          "kind": "array",
+          "item": {
+            "kind": "object",
+            "fields": {
+              "title": {
+                "kind": "string"
+              },
+              "technologies": {
+                "kind": "string"
+              },
+              "bullets": {
+                "kind": "array",
+                "item": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "educationEntries": {
+          "kind": "array",
+          "item": {
+            "kind": "object",
+            "fields": {
+              "degree": {
+                "kind": "string"
+              },
+              "institution": {
+                "kind": "string"
+              },
+              "dates": {
+                "kind": "string"
+              }
+            }
+          }
+        },
+        "certifications": {
+          "kind": "array",
+          "item": {
+            "kind": "string"
+          }
+        },
+        "languages": {
+          "kind": "array",
+          "item": {
+            "kind": "string"
+          }
+        }
+      }
     }
   }
 }

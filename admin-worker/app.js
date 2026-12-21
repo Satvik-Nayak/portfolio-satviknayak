@@ -5,6 +5,7 @@ const app=document.getElementById("app"), logout=document.getElementById("logout
 let state={data:null,schema:null,revision:null,uploads:new Map(),dirty:false,tab:"siteConfig",busy:false,email:null};
 const sections=[
   ["siteConfig","Personal profile & photos","Profile, hero text, contact details, education, gallery and résumé PDF"],
+  ["resumeConfig","ATS résumé templates","Edit the résumé’s contact details, summary, skills, experience, projects, education, certifications and languages. Both templates use this content."],
   ["projects","Projects","Add, edit, reorder or remove projects, case studies, links, cover photos and galleries"],
   ["blogArticles","Blog articles","Write, edit or remove articles and add article photos"],
   ["experiences","Work experience","Roles, organizations, dates, responsibilities and technologies"],
@@ -15,7 +16,7 @@ const sections=[
   ["repositoryProfiles","Public repositories","Edit portfolio repository summaries and deployment links"],
   ["account","Account settings","Change your password or renew GitHub authorization"]
 ];
-const labels={profileImagePath:"Hero portrait",aboutImagePath:"About portrait",founderImagePath:"Founder portrait",thumbnailPath:"Cover photo",galleryPaths:"Photo gallery",resumePdfPath:"Résumé PDF",logoPlaceholderPath:"Company logo",certificateImagePlaceholder:"Certificate photo",issuingOrganizationPlaceholder:"Issuing organization",datePlaceholder:"Date",githubUrl:"GitHub repository URL",liveDemoUrl:"Live demo URL",repoName:"Repository name",isEditableDraft:"Draft (internal label only)",overrideDescription:"Override GitHub description",liveUrl:"Live website URL",iconSlug:"Simple Icons identifier",type:"Experience type",usage:"Skill status",slug:"URL slug",id:"Unique ID",coreValues:"Core values"};
+const labels={defaultTemplate:"Default résumé design",technicalSkills:"Technical skills",experienceEntries:"Internships & experience",projectEntries:"Résumé projects",educationEntries:"Education",linkedinUrl:"LinkedIn URL (optional)",category:"Category",details:"Skills / keywords",dates:"Dates",bullets:"Bullet points",profileImagePath:"Hero portrait",aboutImagePath:"About portrait",founderImagePath:"Founder portrait",thumbnailPath:"Cover photo",galleryPaths:"Photo gallery",resumePdfPath:"Résumé PDF",logoPlaceholderPath:"Company logo",certificateImagePlaceholder:"Certificate photo",issuingOrganizationPlaceholder:"Issuing organization",datePlaceholder:"Date",githubUrl:"GitHub repository URL",liveDemoUrl:"Live demo URL",repoName:"Repository name",isEditableDraft:"Draft (internal label only)",overrideDescription:"Override GitHub description",liveUrl:"Live website URL",iconSlug:"Simple Icons identifier",type:"Experience type",usage:"Skill status",slug:"URL slug",id:"Unique ID",coreValues:"Core values"};
 const title=k=>labels[k]||k.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/^./,s=>s.toUpperCase());
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 function button(txt,cls,fn){const b=el("button",cls,txt);b.type="button";b.addEventListener("click",fn);return b;}
@@ -93,7 +94,7 @@ function makeEditor(value,schema,key,set,path=[]){
     const header=el("div","array-head");header.append(el("h3","",title(key)),button(key==="galleryPaths"?"Add photo":"Add item","secondary small",()=>{if(key==="galleryPaths"){const picker=el("input");picker.type="file";picker.accept="image/jpeg,image/png,image/webp";picker.multiple=true;picker.addEventListener("change",async()=>{try{for(const f of picker.files)value.push(await readFile(f,"galleryPath"));set(value);changed();renderDashboard();}catch(e){msg(document.querySelector(".workspace"),e.message,"error");}});picker.click();}else{value.push(newItem(schema.item,key));set(value);changed();renderDashboard();}}));container.append(header);
     if(!value.length)container.append(el("p","empty","No items yet."));
     value.forEach((item,index)=>{
-      const wrapper=el("details","array-item"),summary=el("summary"),name=typeof item==="string"?"Photo "+(index+1):(item.title||item.name||item.role||item.degree||item.heading||item.repoName||"Item "+(index+1));summary.append(el("span","item-title",name));wrapper.append(summary);
+      const wrapper=el("details","array-item"),summary=el("summary"),name=typeof item==="string"?"Photo "+(index+1):(item.title||item.name||item.role||item.degree||item.heading||item.repoName||item.category||"Item "+(index+1));summary.append(el("span","item-title",name));wrapper.append(summary);
       if(key==="galleryPaths"||name.startsWith("New")||value.length===1)wrapper.open=true;
       const body=el("div","rowbody"),buttons=el("div","actions");
       const move=(delta)=>{const n=index+delta;if(n<0||n>=value.length)return;[value[index],value[n]]=[value[n],value[index]];set(value);changed();renderDashboard();};
@@ -106,10 +107,10 @@ function makeEditor(value,schema,key,set,path=[]){
   if(schema.kind==="boolean"){
     const wrap=el("label","field");const input=el("input");input.type="checkbox";input.checked=Boolean(value);input.addEventListener("change",()=>{set(input.checked);changed();});wrap.append(el("span","",title(key)),input);return wrap;
   }
-  const many=["description","summary","solution","problemStatement","body","notes","tagline","availability","professionalTitle"].includes(key);
-  const wrap=el("label","field"+(many?" wide":"")),label=el("span","",title(key)),enumValues={type:["Entrepreneurship","Internship"],usage:["project","learning"],iconName:["code","shield","network","cpu"]};
+  const many=["description","summary","solution","problemStatement","body","notes","tagline","availability","professionalTitle","details"].includes(key);
+  const wrap=el("label","field"+(many?" wide":"")),label=el("span","",title(key)),enumValues={defaultTemplate:["classic","modern"],type:["Entrepreneurship","Internship"],usage:["project","learning"],iconName:["code","shield","network","cpu"]};
   let input;
-  if(enumValues[key]){input=el("select");for(const v of enumValues[key]){const option=el("option","",v);option.value=v;input.append(option);}}
+  if(enumValues[key]){input=el("select");for(const v of enumValues[key]){const option=el("option","",key==="defaultTemplate"?(v==="classic"?"Classic – original navy / serif":"Modern – clean sans-serif"):v);option.value=v;input.append(option);}}
   else if(many){input=el("textarea");input.rows=4;}
   else{input=el("input");input.type=key==="email"?"email":"text";}
   input.value=value??"";input.addEventListener("input",()=>{set(schema.kind==="nullable"&&!input.value?null:input.value);changed();});wrap.append(label,input);return wrap;
@@ -128,7 +129,9 @@ function renderDashboard(){
   if(!state.data&&state.tab!=="account"){workspace.append(el("p","message","Could not load repository content. Renew your token in Account settings or reload."));return;}
   const editor=el("div","editor");
   if(state.tab==="account")editor.append(accountEditor(workspace));
-  else{const section=el("section");section.append(makeEditor(state.data[state.tab],state.schema.fields[state.tab],state.tab,v=>{state.data[state.tab]=v;changed();}));editor.append(section);}
+  else{const section=el("section");if(state.tab==="resumeConfig"){
+    const guide=el("div","guide resume-guide");guide.append(el("strong","","Edit once, use both designs"),el("p","","Classic matches your original résumé; Modern uses a clean single-column layout. Both have selectable text and can be saved as PDF. Your résumé contact details are separate from the portfolio profile. Changes become public only after publishing."),link("Open published résumé ↗",PORTFOLIO+"/resume/"));section.append(guide);
+  }section.append(makeEditor(state.data[state.tab],state.schema.fields[state.tab],state.tab,v=>{state.data[state.tab]=v;changed();}));editor.append(section);}
   workspace.append(editor);const sticky=el("div","sticky-save"),status=el("span","status",state.dirty?"Unpublished changes":"All loaded changes saved");status.id="save-status";sticky.append(status,button("Publish changes","publish",publish));workspace.append(sticky);document.querySelectorAll(".publish").forEach(b=>b.disabled=state.busy||!state.dirty||!state.data);
 }
 async function loadContent(){
@@ -147,3 +150,4 @@ async function publish(){
 logout.addEventListener("click",async()=>{if(state.dirty&&!confirm("Discard unpublished changes and sign out?"))return;try{await api("logout",{});}finally{state={data:null,schema:null,revision:null,uploads:new Map(),dirty:false,tab:"siteConfig",busy:false,email:null};loginForm(true);}});
 window.addEventListener("beforeunload",e=>{if(state.dirty){e.preventDefault();e.returnValue="";}});
 (async()=>{try{const s=await api("status");if(s.signedIn){state.email=s.email;await loadContent();}else loginForm(s.configured);}catch(e){app.replaceChildren();const box=el("section","login");box.append(el("h1","","Editor unavailable"),el("p","message error",e.message),button("Retry","",()=>location.reload()));app.append(box);}})();
+
