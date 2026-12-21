@@ -173,7 +173,7 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
   ],
   "educationEntries": [
     {
-      "degree": "Bachelor of Engineering, Information Science Engineering",
+      "degree": "Bachelor of Engineering, Computer Science Engineering",
       "institution": "Anjuman Institute of Technology and Management, Bhatkal, Karnataka (Visvesvaraya Technological University)",
       "dates": "2022–2026"
     },
