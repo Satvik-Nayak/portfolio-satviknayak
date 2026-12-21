@@ -18,7 +18,7 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
   "linkedinUrl": "https://www.linkedin.com/in/satvikankola/",
   "githubUrl": "https://github.com/Satvik-Nayak/",
   "defaultTemplate": "classic",
-  "summary": "Information Science Engineering graduate (2026), software developer and founder of SN Tech Solutions with hands-on experience building responsive web applications, database-driven systems and AI-powered products. Completed a 15-week software development internship at Edutainer and Deloitte's Data Analytics Job Simulation. Developed and deployed client websites and FlexiFit, an AI fitness platform. Strong foundation in data structures, algorithms, OOP, DBMS and REST APIs; seeking Software Engineer, Developer or Graduate Engineer Trainee roles in Bengaluru or remote.",
+  "summary": "Computer Science Engineering graduate (2026), software developer and founder of SN Tech Solutions with hands-on experience building responsive web applications, database-driven systems and AI-powered products. Completed a 15-week software development internship at Edutainer and Deloitte's Data Analytics Job Simulation. Developed and deployed client websites and FlexiFit, an AI fitness platform. Strong foundation in data structures, algorithms, OOP, DBMS and REST APIs; seeking Software Engineer, Developer or Graduate Engineer Trainee roles in Bengaluru or remote.",
   "technicalSkills": [
     {
       "category": "Programming Languages",
