@@ -108,11 +108,11 @@ function makeEditor(value,schema,key,set,path=[]){
     const wrap=el("label","field");const input=el("input");input.type="checkbox";input.checked=Boolean(value);input.addEventListener("change",()=>{set(input.checked);changed();});wrap.append(el("span","",title(key)),input);return wrap;
   }
   const many=["description","summary","solution","problemStatement","body","notes","tagline","availability","professionalTitle","details"].includes(key);
-  const wrap=el("label","field"+(many?" wide":"")),label=el("span","",title(key)),enumValues={defaultTemplate:["classic","modern"],type:["Entrepreneurship","Internship"],usage:["project","learning"],iconName:["code","shield","network","cpu"]};
+  const wrap=el("label","field"+(many?" wide":"")),label=el("span","",path.includes("projectEntries")&&key==="liveDemoUrl"?"Live Demo URL (optional)":path.includes("projectEntries")&&key==="githubUrl"?"GitHub URL (optional)":title(key)),enumValues={defaultTemplate:["classic","modern"],type:["Entrepreneurship","Internship"],usage:["project","learning"],iconName:["code","shield","network","cpu"]};
   let input;
   if(enumValues[key]){input=el("select");for(const v of enumValues[key]){const option=el("option","",key==="defaultTemplate"?(v==="classic"?"Classic – original navy / serif":"Modern – clean sans-serif"):v);option.value=v;input.append(option);}}
   else if(many){input=el("textarea");input.rows=4;}
-  else{input=el("input");input.type=key==="email"?"email":"text";}
+  else{input=el("input");input.type=key==="email"?"email":/Url$/.test(key)?"url":"text";if(path.includes("projectEntries")&&["liveDemoUrl","githubUrl"].includes(key))input.placeholder="https://…";}
   input.value=value??"";input.addEventListener("input",()=>{set(schema.kind==="nullable"&&!input.value?null:input.value);changed();});wrap.append(label,input);return wrap;
 }
 function accountEditor(host){
@@ -130,7 +130,7 @@ function renderDashboard(){
   const editor=el("div","editor");
   if(state.tab==="account")editor.append(accountEditor(workspace));
   else{const section=el("section");if(state.tab==="resumeConfig"){
-    const guide=el("div","guide resume-guide");guide.append(el("strong","","Edit once, use both designs"),el("p","","Classic matches your original resume; Modern uses a clean single-column layout. Both have selectable text and can be saved as PDF. Your resume contact details are separate from the portfolio profile. Changes become public only after publishing."),link("Open published resume ↗",PORTFOLIO+"/resume/"));section.append(guide);
+    const guide=el("div","guide resume-guide");guide.append(el("strong","","Edit once, use both designs"),el("p","","Classic matches your original resume; Modern uses a clean single-column layout. Both have selectable text and can be saved as PDF. Your resume contact details are separate from the portfolio profile. For each resume project, enter Live Demo and GitHub URLs in their separate fields; leave either blank to hide that link. Changes become public only after publishing."),link("Open published resume ↗",PORTFOLIO+"/resume/"));section.append(guide);
   }section.append(makeEditor(state.data[state.tab],state.schema.fields[state.tab],state.tab,v=>{state.data[state.tab]=v;changed();}));editor.append(section);}
   workspace.append(editor);const sticky=el("div","sticky-save"),status=el("span","status",state.dirty?"Unpublished changes":"All loaded changes saved");status.id="save-status";sticky.append(status,button("Publish changes","publish",publish));workspace.append(sticky);document.querySelectorAll(".publish").forEach(b=>b.disabled=state.busy||!state.dirty||!state.data);
 }

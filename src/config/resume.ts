@@ -4,7 +4,7 @@ export type ResumeConfig = {
   summary: string;
   technicalSkills: readonly { category: string; details: string }[];
   experienceEntries: readonly { title: string; dates: string; bullets: readonly string[] }[];
-  projectEntries: readonly { title: string; technologies: string; bullets: readonly string[] }[];
+  projectEntries: readonly { title: string; technologies: string; liveDemoUrl?: string; githubUrl?: string; bullets: readonly string[] }[];
   educationEntries: readonly { degree: string; institution: string; dates: string }[];
   certifications: readonly string[]; languages: readonly string[];
 };
@@ -67,40 +67,46 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
     {
       "title": "FlexiFit – AI-Powered Fitness Coach",
       "technologies": "React.js, Python, Node.js, Convex, Clerk, Vapi AI, Google Gemini API, MediaPipe, OpenCV, TensorFlow",
+      "liveDemoUrl": "https://project-flexit.vercel.app/",
+      "githubUrl": "https://github.com/Satvik-Nayak/Flexifit",
       "bullets": [
         "Built an interactive AI fitness platform delivering real-time camera pose tracking, rep counting, and exercise form feedback.",
-        "Integrated Gemini and Vapi voice coaching for personalized workout/diet plans with Clerk auth and Convex storage.",
-        "Live Demo: https://project-flexit.vercel.app/ | GitHub: https://github.com/Satvik-Nayak/Flexifit"
+        "Integrated Gemini and Vapi voice coaching for personalized workout/diet plans with Clerk auth and Convex storage."
       ]
     },
     {
       "title": "Divine Nest Homestay – Booking & Content Management Website",
       "technologies": "HTML5, CSS3, JavaScript, Cloudflare Pages, Cloudflare Workers",
+      "liveDemoUrl": "https://divine-stay.pages.dev/",
+      "githubUrl": "https://github.com/Satvik-Nayak/divine-stay",
       "bullets": [
         "Developed a responsive homestay website with 360° virtual tours, property media, travel guide, and WhatsApp enquiries.",
-        "Implemented owner/manager workflows via Cloudflare Workers for room rates, seasonal offers, and review approvals.",
-        "Live Site: https://divine-stay.pages.dev/ | GitHub: https://github.com/Satvik-Nayak/divine-stay"
+        "Implemented owner/manager workflows via Cloudflare Workers for room rates, seasonal offers, and review approvals."
       ]
     },
     {
       "title": "Developer Portfolio & Authenticated Owner CMS",
       "technologies": "Next.js, TypeScript, Cloudflare Workers, Cloudflare D1, GitHub Pages",
+      "liveDemoUrl": "https://satvik-nayak.github.io/portfolio-satviknayak/",
+      "githubUrl": "https://github.com/Satvik-Nayak/portfolio-satviknayak",
       "bullets": [
-        "Built a developer portfolio with project case studies, GitHub activity, editable ATS resume templates, and an authenticated CMS.",
-        "Live Site: https://satvik-nayak.github.io/portfolio-satviknayak/ | GitHub: https://github.com/Satvik-Nayak/portfolio-satviknayak"
+        "Built a developer portfolio with project case studies, GitHub activity, editable ATS resume templates, and an authenticated CMS."
       ]
     },
     {
       "title": "SN Tech Solutions – Business Portal",
       "technologies": "Next.js, TypeScript, Responsive Web Design",
+      "liveDemoUrl": "https://www.sntechsolutions.in/",
+      "githubUrl": "https://github.com/Satvik-Nayak/SN-Tech-Solutions",
       "bullets": [
-        "Engineered and deployed a mobile-friendly service catalogue and customer enquiry portal for SN Tech Solutions.",
-        "Live Site: https://www.sntechsolutions.in/ | GitHub: https://github.com/Satvik-Nayak/SN-Tech-Solutions"
+        "Engineered and deployed a mobile-friendly service catalogue and customer enquiry portal for SN Tech Solutions."
       ]
     },
     {
       "title": "Full-Stack & Database Academic Systems",
       "technologies": "",
+      "liveDemoUrl": "",
+      "githubUrl": "",
       "bullets": [
         "College Management System (React.js, Node.js, MySQL): Academic portal with student records, role-based access, reporting, and admin dashboard.",
         "TransRent – Vehicle Rental System (Java, MySQL, HTML/CSS): Vehicle search, comparison, auth, booking, availability tracking, and inventory workflows."

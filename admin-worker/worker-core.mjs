@@ -145,6 +145,18 @@ function normalize(value,schema,path){
     const v=Object.hasOwn(value,k)?value[k]:blank(s);
     result[k]=normalize(v,s,path+"."+k);
   }
+  // Migrate the previous combined link bullet only when a resume project still uses the old format.
+  if (/^content\.resumeConfig\.projectEntries\.\d+$/.test(path)) {
+    const legacy = result.bullets.find(v => /^Live (?:Demo|Site): https?:\/\/[^\s|]+ \| GitHub: https?:\/\/[^\s|]+$/.test(v));
+    if (legacy) {
+      const match = legacy.match(/^Live (?:Demo|Site): (https?:\/\/[^\s|]+) \| GitHub: (https?:\/\/[^\s|]+)$/);
+      if (!Object.hasOwn(value,"liveDemoUrl")) result.liveDemoUrl=match[1];
+      if (!Object.hasOwn(value,"githubUrl")) result.githubUrl=match[2];
+      result.bullets=result.bullets.filter(v=>v!==legacy);
+    }
+    result.liveDemoUrl=result.liveDemoUrl.trim();
+    result.githubUrl=result.githubUrl.trim();
+  }
   return result;
 }
 function blank(schema){switch(schema.kind){case "string":return "";case "nullable":return null;case "boolean":return false;case "array":return [];case "object":return Object.fromEntries(Object.entries(schema.fields).map(([key,s])=>[key,blank(s)]));}}

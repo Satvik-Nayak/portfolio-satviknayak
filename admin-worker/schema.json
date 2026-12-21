@@ -577,6 +577,12 @@
               "technologies": {
                 "kind": "string"
               },
+              "liveDemoUrl": {
+                "kind": "string"
+              },
+              "githubUrl": {
+                "kind": "string"
+              },
               "bullets": {
                 "kind": "array",
                 "item": {

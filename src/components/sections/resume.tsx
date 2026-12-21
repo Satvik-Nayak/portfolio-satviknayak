@@ -9,17 +9,19 @@ import { publicAsset } from "@/lib/hosting";
 
 export type ResumeTemplate = "classic" | "modern";
 
-type TextBlock = { readonly title: string; readonly bullets: readonly string[] };
+type TextBlock = { readonly title: string; readonly bullets: readonly string[]; readonly liveDemoUrl?: string; readonly githubUrl?: string };
 function Bullets({ bullets }: { bullets: readonly string[] }) {
   const entries = bullets.filter((item) => item.trim());
   return entries.length ? <ul>{entries.map((item, i) => <li key={i}>{item}</li>)}</ul> : null;
 }
 function ResumeBlock({ entry, detail, project = false }: { entry: TextBlock; detail: string; project?: boolean }) {
-  const linkLine = entry.bullets.find((item) => /^Live (Demo|Site): https?:\/\//.test(item));
-  const links = linkLine?.split(" | ").map((item) => {
-    const match = item.match(/^([^:]+): (https?:\/\/\S+)$/);
-    return match ? { label: match[1], url: match[2] } : null;
-  }).filter((item): item is { label: string; url: string } => item !== null);
+  // Accept old saved content during migration, but dedicated fields take precedence.
+  const linkLine = entry.bullets.find((item) => /^Live (?:Demo|Site): https?:\/\/[^\s|]+ \| GitHub: https?:\/\/[^\s|]+$/.test(item));
+  const legacy = linkLine?.match(/^Live (?:Demo|Site): (https?:\/\/[^\s|]+) \| GitHub: (https?:\/\/[^\s|]+)$/);
+  const links = [
+    { label: "Live Demo", url: entry.liveDemoUrl ?? legacy?.[1] ?? "" },
+    { label: "GitHub", url: entry.githubUrl ?? legacy?.[2] ?? "" },
+  ].filter((item) => /^https?:\/\//i.test(item.url));
   return (
     <div className="ats-entry">
       <div className="ats-entry-heading">
