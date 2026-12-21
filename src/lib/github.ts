@@ -3,6 +3,7 @@ export interface GitHubRepo {
   name: string;
   description: string | null;
   html_url: string;
+  homepage?: string | null;
   language: string | null;
   stargazers_count: number;
   forks_count: number;
@@ -54,7 +55,7 @@ export async function fetchGitHubActivity(useServerToken = true): Promise<GitHub
         next: { revalidate: 3600 },
       }),
       fetch(
-        `https://api.github.com/users/${username}/repos?sort=updated&per_page=6`,
+        `https://api.github.com/users/${username}/repos?sort=updated&per_page=100`,
         {
           headers,
           next: { revalidate: 3600 },
@@ -76,7 +77,7 @@ export async function fetchGitHubActivity(useServerToken = true): Promise<GitHub
         profile: null,
         repos: [],
         events: [],
-        error: `GitHub API returned status ${profileRes.status}. Live data will display automatically when reachable.`,
+        error: `GitHub API returned status ${!profileRes.ok ? profileRes.status : reposRes.status}. Live data will display automatically when reachable.`,
       };
     }
 
