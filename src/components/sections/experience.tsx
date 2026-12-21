@@ -146,7 +146,7 @@ export function ExperienceSection() {
                   <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
                     {item.notes}
                   </p>
-                  {!isGitHubPages && (
+                  {(!item.issuingOrganizationPlaceholder.startsWith("[Editable:") || !item.datePlaceholder.startsWith("[Editable:")) && (
                     <div className="mt-auto space-y-1 border-t border-slate-200/80 pt-3 font-mono text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
                       {!item.issuingOrganizationPlaceholder.startsWith("[Editable:") && item.issuingOrganizationPlaceholder && <p>Issuer: {item.issuingOrganizationPlaceholder}</p>}
                       {!item.datePlaceholder.startsWith("[Editable:") && item.datePlaceholder && <p>Date: {item.datePlaceholder}</p>}
