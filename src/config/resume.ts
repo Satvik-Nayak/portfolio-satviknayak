@@ -129,13 +129,6 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       ]
     },
     {
-      "title": "AI Business Advisor for Startups",
-      "technologies": "Python, scikit-learn, LSTM, Flask, FAISS, Sentence Transformers, Llama 3, SQLite",
-      "bullets": [
-        "Combined ML models for cost estimation, business success prediction and revenue forecasting with a retrieval-augmented chatbot using a locally hosted LLM."
-      ]
-    },
-    {
       "title": "TransRent – Vehicle Rental Management System",
       "technologies": "Java, MySQL, HTML/CSS",
       "bullets": [
