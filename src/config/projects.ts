@@ -52,7 +52,8 @@ export const projects: ProjectItem[] = [
       "Computer vision and exercise tracking concepts",
     ],
     githubUrl: null, // Configure repository URL when public
-    liveDemoUrl: null, // Configure deployment URL when live
+    liveDemoUrl: "https://project-flexit.vercel.app",
+    isLiveConfigured: true,
     thumbnailPath: "/images/projects/flexifit.jpg",
     caseStudy: {
       problemStatement:
