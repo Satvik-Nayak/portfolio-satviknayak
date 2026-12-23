@@ -129,23 +129,23 @@ export function ContactSection() {
             description="For full-time engineering roles, interviews or project enquiries, contact me directly."
           />
 
-          <div className="grid gap-8 lg:grid-cols-12">
+          <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Direct Contact Info */}
-            <div className="space-y-4 lg:col-span-5">
+            <div className="min-w-0 space-y-4 lg:col-span-5">
               <div className="glass-card rounded-2xl p-5">
                 <p className="font-mono text-xs text-slate-500 dark:text-slate-400">Email</p>
-                <div className="mt-1.5 flex items-center justify-between gap-2">
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="flex items-center gap-2.5 text-sm font-semibold hover:text-cyan-500"
+                    className="flex min-w-0 items-center gap-2.5 text-sm font-semibold hover:text-cyan-500"
                   >
-                    <Mail className="h-4 w-4 text-cyan-500" />
-                    <span>{siteConfig.email}</span>
+                    <Mail className="h-4 w-4 shrink-0 text-cyan-500" />
+                    <span className="break-all">{siteConfig.email}</span>
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium transition hover:border-cyan-500 dark:border-slate-700"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium transition hover:border-cyan-500 dark:border-slate-700"
                   >
                     {copiedEmail ? (
                       <>
@@ -220,7 +220,7 @@ export function ContactSection() {
             {/* React Hook Form + Zod Validated Contact Form */}
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="glass-card space-y-4 rounded-3xl p-7 sm:p-8 lg:col-span-7"
+              className="glass-card min-w-0 space-y-4 rounded-3xl p-4 sm:p-8 lg:col-span-7"
               noValidate
             >
               {/* Hidden Honeypot */}
@@ -233,7 +233,7 @@ export function ContactSection() {
                 {...register("website")}
               />
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="fullName" className="mb-1.5 block text-xs font-semibold">
                     Full Name
@@ -243,7 +243,7 @@ export function ContactSection() {
                     type="text"
                     placeholder="Your full name"
                     {...register("fullName")}
-                    className="w-full rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
+                    className="w-full min-w-0 rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
                   />
                   {errors.fullName ? (
                     <p className="mt-1 text-xs text-rose-500">{errors.fullName.message}</p>
@@ -259,7 +259,7 @@ export function ContactSection() {
                     type="email"
                     placeholder="you@company.com"
                     {...register("email")}
-                    className="w-full rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
+                    className="w-full min-w-0 rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
                   />
                   {errors.email ? (
                     <p className="mt-1 text-xs text-rose-500">{errors.email.message}</p>
@@ -267,7 +267,7 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="phone" className="mb-1.5 block text-xs font-semibold">
                     Phone Number
@@ -277,7 +277,7 @@ export function ContactSection() {
                     type="tel"
                     placeholder="+91 ..."
                     {...register("phone")}
-                    className="w-full rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
+                    className="w-full min-w-0 rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
                   />
                   {errors.phone ? (
                     <p className="mt-1 text-xs text-rose-500">{errors.phone.message}</p>
@@ -291,7 +291,7 @@ export function ContactSection() {
                   <select
                     id="inquiryType"
                     {...register("inquiryType")}
-                    className="w-full rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
+                    className="w-full min-w-0 rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
                   >
                     <option value="Job Opportunity">Job Opportunity</option>
                     <option value="Freelance Project">Freelance Project</option>
@@ -312,7 +312,7 @@ export function ContactSection() {
                   type="text"
                   placeholder="How can we work together?"
                   {...register("subject")}
-                  className="w-full rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
+                  className="w-full min-w-0 rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
                 />
                 {errors.subject ? (
                   <p className="mt-1 text-xs text-rose-500">{errors.subject.message}</p>
@@ -328,7 +328,7 @@ export function ContactSection() {
                   rows={4}
                   placeholder="Share role details, project requirements, or partnership ideas..."
                   {...register("message")}
-                  className="w-full rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
+                  className="w-full min-w-0 rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900/80"
                 />
                 {errors.message ? (
                   <p className="mt-1 text-xs text-rose-500">{errors.message.message}</p>
