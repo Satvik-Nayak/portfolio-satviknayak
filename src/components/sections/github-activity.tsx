@@ -81,13 +81,13 @@ export function GitHubActivitySection() {
   }, []);
 
   return (
-    <section id="github" className="relative py-24">
+    <section id="github" className="pf-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="09 / GitHub & Developer Activity"
-            title="Live Open-Source & Public Repositories"
-            description="Explore my public repositories, project descriptions, live websites and recent GitHub activity."
+            eyebrow=""
+            title="GitHub repositories"
+            description="Public code, project links and recent activity."
             className="mb-6"
           />
 
@@ -125,7 +125,7 @@ export function GitHubActivitySection() {
         ) : !data?.ok ? (
           <div className="glass-card rounded-3xl p-8">
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              {data?.error || "GitHub API is currently unavailable."}
+              Live GitHub activity is temporarily unavailable. You can still browse these repositories.
             </p>
             <a
               href={siteConfig.links.github}
@@ -133,9 +133,12 @@ export function GitHubActivitySection() {
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-600 hover:underline dark:text-cyan-400"
             >
-              <span>Open github.com/Satvik-Nayak</span>
+              <span>Open GitHub profile</span>
               <ExternalLink className="h-4 w-4" />
             </a>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {repositoryProfiles.filter(repo => repo.repoName !== "divine").map(repo => <a key={repo.repoName} href={`https://github.com/Satvik-Nayak/${repo.repoName}`} target="_blank" rel="noopener noreferrer" className="pf-fallback-link"><Github size={16} aria-hidden="true" /><span>{repo.repoName}</span><ExternalLink size={14} aria-hidden="true" /></a>)}
+            </div>
           </div>
         ) : (
           <div className="space-y-8">

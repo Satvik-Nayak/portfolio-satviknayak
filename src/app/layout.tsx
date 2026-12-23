@@ -83,11 +83,6 @@ export default function RootLayout({
     email: siteConfig.email,
     telephone: siteConfig.phone,
     jobTitle: siteConfig.professionalTitle,
-    worksFor: {
-      "@type": "Organization",
-      name: companyProfile.name,
-      url: companyProfile.website,
-    },
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: siteConfig.education[0].institution,
@@ -101,7 +96,6 @@ export default function RootLayout({
     sameAs: [
       siteConfig.links.linkedin,
       siteConfig.links.github,
-      siteConfig.links.companyWebsite,
     ],
   };
 
@@ -113,10 +107,6 @@ export default function RootLayout({
     email: companyProfile.email,
     telephone: companyProfile.phone,
     foundingDate: companyProfile.founded,
-    founder: {
-      "@type": "Person",
-      name: companyProfile.founderAndCeo,
-    },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Ankola",

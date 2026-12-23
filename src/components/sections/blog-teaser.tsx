@@ -12,8 +12,8 @@ export function BlogTeaserSection() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading
             eyebrow="Tech Notes"
-            title="Engineering & Entrepreneurship Notes"
-            description="Articles on software development, AI and technology entrepreneurship."
+            title="Technical notes"
+            description="Notes on building software and integrating AI services."
             className="mb-8"
           />
           <Link

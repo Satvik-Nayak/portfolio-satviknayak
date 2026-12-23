@@ -33,9 +33,9 @@ export const blogArticles: BlogArticle[] = /* cms:blogArticles:start */
   },
   {
     "slug": "bridging-software-and-it-infrastructure",
-    "title": "Lessons from Running SN Tech Solutions Alongside a CSE Degree",
-    "category": "Entrepreneurship",
-    "summary": "How coordinating real-world client deployments across web development, networking, and security systems sharpens software engineering discipline.",
+    "title": "What business websites taught me about requirements",
+    "category": "Web development",
+    "summary": "Why clear requirements and maintainable designs matter in web and IT projects.",
     "isEditableDraft": true,
     "sections": [
       {

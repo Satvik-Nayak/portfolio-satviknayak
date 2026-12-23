@@ -12,31 +12,23 @@ import { ResumeSection } from "@/components/sections/resume";
 import { GitHubActivitySection } from "@/components/sections/github-activity";
 import { BlogTeaserSection } from "@/components/sections/blog-teaser";
 import { ContactSection } from "@/components/sections/contact";
-import {
-  BackToTop,
-  CursorGlow,
-  Preloader,
-  ScrollProgress,
-} from "@/components/ui/motion-effects";
+import { BackToTop } from "@/components/ui/motion-effects";
 
 export default function HomePage() {
   return (
     <>
-      <Preloader />
-      <ScrollProgress />
-      <CursorGlow />
       <Navbar />
       <main>
         <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <EducationSection />
-        <ExperienceSection />
         <ProjectsSection />
-        <CompanyAndServicesSection />
+        <ExperienceSection />
+        <SkillsSection />
+        <AboutSection />
+        <EducationSection />
         <ResumeSection />
         <GitHubActivitySection />
         <BlogTeaserSection />
+        <CompanyAndServicesSection />
         <ContactSection />
       </main>
       <BackToTop />

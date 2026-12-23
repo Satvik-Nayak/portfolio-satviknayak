@@ -36,7 +36,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "Full-Stack",
       "Web"
     ],
-    "description": "FlexiFit is an AI-powered fitness application designed to deliver intelligent, personalized and interactive fitness experiences by combining modern web technologies with artificial intelligence.",
+    "description": "Fitness web app with AI-generated recommendations, voice interaction, user authentication and Python computer vision prototypes.",
     "techStack": [
       "React.js",
       "Python",
@@ -104,7 +104,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "Database",
       "Web"
     ],
-    "description": "A software solution designed to simplify attendance recording, management and reporting through a centralized digital system.",
+    "description": "PHP and MySQL application for recording student attendance, managing records and generating reports.",
     "techStack": [
       "PHP",
       "MySQL",
@@ -158,7 +158,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "Database",
       "Web"
     ],
-    "description": "A centralized digital management system designed to streamline academic and administrative operations within educational institutions.",
+    "description": "React and Node.js application with student records, role-based login, academic records and administrative reports.",
     "techStack": [
       "React.js",
       "Node.js",

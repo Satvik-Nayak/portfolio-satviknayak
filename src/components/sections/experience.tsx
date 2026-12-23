@@ -3,7 +3,6 @@
 import { publicAsset } from "@/lib/hosting";
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Briefcase,
   Building2,
@@ -17,30 +16,24 @@ import { Badge } from "@/components/ui/badge";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="relative py-24">
+    <section id="experience" className="pf-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="04 / Experience & Learning"
-          title="Software Development Internship"
-          description="Hands-on web and mobile development experience through the Edutainer internship."
+          eyebrow=""
+          title="Internship experience"
+          
         />
 
         {/* Experience Timeline */}
-        <div className="relative space-y-8 pl-8 before:absolute before:bottom-4 before:left-3 before:top-4 before:w-[2px] before:bg-gradient-to-b before:from-cyan-400 before:via-blue-500 before:to-purple-600">
+        <div className="space-y-5">
           {experiences.map((exp, idx) => (
-            <motion.div
+            <div
               key={exp.id}
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
+
               className="relative"
             >
-              <span className="absolute -left-[27px] top-8 flex h-5 w-5 items-center justify-center rounded-full border-2 border-cyan-400 bg-[#05070e]">
-                <span className="h-2 w-2 rounded-full bg-cyan-400" />
-              </span>
 
-              <div className="glass-card rounded-3xl p-7 sm:p-8">
+              <div className="pf-record">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -98,32 +91,29 @@ export function ExperienceSection() {
                   </div>
                 ) : null}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Workshops and Professional Learning */}
-        <div className="mt-16">
+        <div className="mt-10">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 className="flex items-center gap-2 font-display text-2xl font-bold">
                 <GraduationCap className="h-6 w-6 text-cyan-500" />
-                Workshops &amp; Professional Learning
+                Workshops and learning
               </h3>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Technical workshops and structured learning tracks.
+                
               </p>
             </div>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {workshopsAndLearning.map((item, idx) => (
-              <motion.div
+              <div
                 key={item.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
+
                 className="glass-card flex flex-col overflow-hidden rounded-2xl"
               >
                 {!item.certificateImagePlaceholder.includes("placeholder-certificate") && (
@@ -153,7 +143,7 @@ export function ExperienceSection() {
                     </div>
                   )}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

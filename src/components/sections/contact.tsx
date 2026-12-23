@@ -121,12 +121,12 @@ export function ContactSection() {
 
   return (
     <>
-      <section id="contact" className="relative py-24">
+      <section id="contact" className="pf-section">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="10 / Contact"
-            title="Get in touch"
-            description="I’m open to software roles and website enquiries. Tell me about the role or the project you have in mind."
+            eyebrow=""
+            title="Contact"
+            description="For full-time engineering roles, interviews or project enquiries, contact me directly."
           />
 
           <div className="grid gap-8 lg:grid-cols-12">
