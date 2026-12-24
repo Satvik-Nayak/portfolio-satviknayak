@@ -2,7 +2,7 @@ export const siteConfig = (/* cms:siteConfig:start */
 {
   "name": "Satvik Nayak",
   "initials": "SN",
-  "professionalTitle": "Full-Stack Web Developer | Computer Science Engineer | Software Engineer / GET Candidate",
+  "professionalTitle": "Full-Stack Web Developer | 2026 CSE Graduate",
   "companyName": "SN Tech Solutions",
   "designation": "Full-Stack Web Developer",
   "location": "Ankola, Uttara Kannada, Karnataka, India",
@@ -34,7 +34,7 @@ export const siteConfig = (/* cms:siteConfig:start */
   "hero": {
     "greeting": "Hello, I'm",
     "tagline": "I build and deploy full-stack websites and software.",
-    "description": "2026 Computer Science Engineering graduate with a software development internship and hands-on full-stack, AI and freelance web projects. Seeking full-time Software Engineer and Graduate Engineer Trainee roles in Bengaluru or remotely.",
+    "description": "2026 Computer Science and Engineering graduate. I completed a software development internship at Edutainer and built web applications, database systems and AI projects. Seeking full-time Software Engineer or Graduate Engineer Trainee roles.",
     "typingRoles": [
       "Software Developer",
       "Full-Stack Web Developer",
@@ -44,9 +44,8 @@ export const siteConfig = (/* cms:siteConfig:start */
   "about": {
     "paragraphs": [
       "I studied Computer Science and Engineering at Anjuman Institute of Technology and Management in Bhatkal and graduated in 2026.",
-      "I like working across the whole application, from what someone sees on screen to how their records are stored and retrieved.",
-      "My freelance web projects include the SN Tech Solutions business portal and Divine Nest Homestay website, with responsive interfaces, enquiry workflows and cloud deployment.",
-      "For Divine Stay in Gokarna, I put room rates, booking terms, and a WhatsApp enquiry on the same site so guests can check the details before reaching out.",
+      "I work across user interfaces, backend logic and database integrations.",
+      "My web projects include a searchable service portal for SN Tech Solutions and a homestay site with virtual tours, room information, and owner-managed content.",
       "I’m looking for full-time software development and graduate engineer roles in Bengaluru or remotely."
     ],
     "coreValues": [

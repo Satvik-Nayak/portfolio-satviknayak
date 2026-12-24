@@ -9,7 +9,7 @@ export interface ServiceCategory {
 export const companyProfile = (/* cms:companyProfile:start */
 {
   "name": "SN Tech Solutions",
-  "tagline": "Your Trusted Partner for Smart Technology Solutions.",
+  "tagline": "Software, networking, CCTV and IT equipment.",
   "founded": "2023",
   "founderAndCeo": "Satvik Nayak",
   "businessType": "Proprietorship",
@@ -21,7 +21,7 @@ export const companyProfile = (/* cms:companyProfile:start */
   "phone": "+91 8431161859",
   "alternatePhone": "+91 7676740564",
   "logoPlaceholderPath": "/uploads/3be5e7e9-6dd0-44ba-888d-b3e8219e57ce.webp",
-  "description": "SN Tech Solutions is a technology services company committed to delivering reliable, innovative and customized IT solutions for individuals, businesses and organizations. Our services cover software development, IT infrastructure, security systems, networking, computer hardware and digital transformation."
+  "description": "SN Tech Solutions provides software development, CCTV installation, networking, computer hardware and ongoing IT support."
 }
 /* cms:companyProfile:end */) as const;
 
@@ -31,7 +31,7 @@ export const serviceCategories: ServiceCategory[] = /* cms:serviceCategories:sta
     "id": "software-digital",
     "title": "Software and Digital Services",
     "iconName": "code",
-    "description": "End-to-end web, software, and digital growth services tailored for modern businesses.",
+    "description": "Websites, applications, maintenance and digital marketing.",
     "services": [
       "Website Development",
       "Web Application Development",
@@ -47,7 +47,7 @@ export const serviceCategories: ServiceCategory[] = /* cms:serviceCategories:sta
     "id": "cctv-security",
     "title": "CCTV and Security Solutions",
     "iconName": "shield",
-    "description": "Reliable surveillance, access control, and life-safety systems for homes and enterprises.",
+    "description": "Cameras, attendance, access control and fire alarms.",
     "services": [
       "HD CCTV Camera Systems",
       "IP CCTV Camera Systems",
@@ -65,7 +65,7 @@ export const serviceCategories: ServiceCategory[] = /* cms:serviceCategories:sta
     "id": "it-infrastructure",
     "title": "IT Infrastructure and Networking",
     "iconName": "network",
-    "description": "Resilient office connectivity, structured cabling, firewall security, and ongoing IT support.",
+    "description": "Office networking, servers, firewalls and troubleshooting.",
     "services": [
       "Computer Networking",
       "LAN and Wi-Fi Solutions",
@@ -81,7 +81,7 @@ export const serviceCategories: ServiceCategory[] = /* cms:serviceCategories:sta
     "id": "hardware-communication",
     "title": "Computer Hardware and Communication",
     "iconName": "cpu",
-    "description": "Workstation provisioning, office communication hardware, and annual maintenance contracts.",
+    "description": "Computers, printers, communications and annual maintenance.",
     "services": [
       "Desktop and Laptop Solutions",
       "Printer Solutions",

@@ -3,7 +3,6 @@
 import { isGitHubPages, publicAsset } from "@/lib/hosting";
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Building2,
   Check,
@@ -18,7 +17,6 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { companyProfile, serviceCategories } from "@/config/services";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Badge } from "@/components/ui/badge";
@@ -74,69 +72,26 @@ export function CompanyAndServicesSection() {
   return (
     <>
       {/* Company Showcase Section */}
-      <section id="company" className="relative py-24">
+      <section id="company" className="pf-section">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="06 / My Company"
+            eyebrow="Business website"
             title={companyProfile.name}
             description={companyProfile.tagline}
           />
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-            className="glass-card relative overflow-hidden rounded-3xl p-7 sm:p-10"
+          <div
+
+            className="pf-company-summary"
           >
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl" />
-
             <div className="grid items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <div className="relative mx-auto max-w-[280px]">
-                  <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-[#090f20] p-2 shadow-xl dark:border-slate-700/80">
-                    <div className="relative aspect-square overflow-hidden rounded-2xl">
-                      <Image
-                        src={publicAsset(siteConfig.founderImagePath)}
-                        alt="Satvik Nayak — Founder & CEO of SN Tech Solutions"
-                        fill
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  </div>
-                  <div className="glass-card -mt-6 relative mx-3 flex items-center gap-3 rounded-2xl p-2.5 shadow-lg">
-                    <Image
-                      src={publicAsset(companyProfile.logoPlaceholderPath)}
-                      alt="SN Tech Solutions emblem"
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 shrink-0 rounded-xl"
-                    />
-                    <div className="min-w-0">
-                      <p className="truncate font-display text-xs font-bold">
-                        {companyProfile.founderAndCeo}
-                      </p>
-                      <p className="truncate font-mono text-[10px] text-cyan-500">
-                        Founder &amp; CEO
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-8">
+              <div className="lg:col-span-3"><Image src={publicAsset(companyProfile.logoPlaceholderPath)} alt="SN Tech Solutions emblem" width={144} height={144} className="mx-auto h-auto w-36" /></div>
+              <div className="lg:col-span-9">
                 <div className="mb-4 flex flex-wrap gap-2">
                   <Badge variant="cyan">Founded {companyProfile.founded}</Badge>
                   <Badge variant="purple">{companyProfile.businessType}</Badge>
                   <Badge variant="outline">{companyProfile.industry}</Badge>
                 </div>
-
-                <h3 className="font-display text-2xl font-bold sm:text-3xl">
-                  {companyProfile.name}
-                </h3>
-                <p className="mt-1 font-mono text-xs text-cyan-600 dark:text-cyan-400">
-                  Founder &amp; CEO: {companyProfile.founderAndCeo}
-                </p>
 
                 <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                   {companyProfile.description}
@@ -196,7 +151,7 @@ export function CompanyAndServicesSection() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -205,9 +160,9 @@ export function CompanyAndServicesSection() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
-              eyebrow="07 / SN Tech Solutions Services"
-              title="Commercial IT & Security Services"
-              description="Business services delivered through SN Tech Solutions across software, surveillance, networking, and enterprise hardware."
+              eyebrow=""
+              title="Business services"
+              description="For service and equipment enquiries, contact SN Tech Solutions. These services are separate from my software engineering portfolio."
             />
             <button
               type="button"
@@ -225,17 +180,14 @@ export function CompanyAndServicesSection() {
             {serviceCategories.map((cat, idx) => {
               const Icon = SERVICE_ICONS[cat.iconName];
               return (
-                <motion.div
+                <div
                   key={cat.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: idx * 0.05 }}
-                  className="glass-card flex flex-col rounded-3xl p-7"
+
+                  className="pf-service-entry flex flex-col"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 text-cyan-500 ring-1 ring-cyan-500/30">
+                      <span className="flex shrink-0 h-9 w-9 items-center justify-center text-cyan-500">
                         <Icon className="h-6 w-6" />
                       </span>
                       <div>
@@ -251,7 +203,7 @@ export function CompanyAndServicesSection() {
                     {cat.services.map((srv) => (
                       <li
                         key={srv}
-                        className="flex items-center gap-2 rounded-xl border border-slate-200/70 bg-white/60 px-3 py-2 text-xs font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-200"
+                        className="flex items-center gap-2 py-1 text-sm pf-muted"
                       >
                         <Check className="h-3.5 w-3.5 shrink-0 text-cyan-500" />
                         <span>{srv}</span>
@@ -271,7 +223,7 @@ export function CompanyAndServicesSection() {
                       Request a Quote for {cat.title} &rarr;
                     </button>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -286,7 +238,7 @@ export function CompanyAndServicesSection() {
           aria-modal="true"
           aria-labelledby="quote-modal-title"
         >
-          <div className="glass-card relative w-full max-w-lg rounded-3xl p-7 shadow-2xl">
+          <div className="glass-card relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl p-5 sm:p-7">
             <button
               type="button"
               onClick={() => setQuoteService(null)}
@@ -301,7 +253,7 @@ export function CompanyAndServicesSection() {
               Request a Quote
             </h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Selected vertical: <strong>{quoteService}</strong>
+              Service: <strong>{quoteService}</strong>
             </p>
 
             {quoteStatus === "sent" ? (
