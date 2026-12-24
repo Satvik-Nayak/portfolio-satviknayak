@@ -284,7 +284,6 @@ export const projects: ProjectItem[] = /* cms:projects:start */
     "liveDemoUrl": "https://divine-stay.pages.dev/",
     "isLiveConfigured": true,
     "thumbnailPath": "/images/projects/divine-nest.webp",
-    "galleryPaths": [],
     "caseStudy": {
       "problemStatement": "A homestay needs a responsive website where potential guests can explore its property, room information and local attractions before making an enquiry.",
       "solution": "Built a responsive site with property media, virtual tours and WhatsApp enquiries, along with owner/manager tools for rates, offers and review approvals.",
@@ -301,7 +300,8 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       ],
       "proposedFeatures": [],
       "futureEnhancements": []
-    }
+    },
+    "galleryPaths": []
   }
 ]
 /* cms:projects:end */;

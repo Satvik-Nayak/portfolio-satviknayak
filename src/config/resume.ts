@@ -14,7 +14,7 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
   "name": "Satvik Nayak",
   "location": "Ankola, Karnataka, India",
   "phone": "+91 8431161859",
-  "email": "ankolasatvik@gmail.com",
+  "email": "satviknayak63@gmail.com",
   "linkedinUrl": "https://www.linkedin.com/in/satvikankola/",
   "githubUrl": "https://github.com/Satvik-Nayak/",
   "defaultTemplate": "classic",
