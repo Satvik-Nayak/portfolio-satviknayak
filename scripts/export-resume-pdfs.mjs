@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { readFile, stat, writeFile, mkdir } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
@@ -38,6 +39,10 @@ try {
   const dir = resolve(root, "resume");
   await mkdir(dir, { recursive: true });
   const PDFs = {};
+  // Use the approved original only while its exact resume source is current.
+  // Subsequent CMS edits automatically use freshly rendered PDFs again.
+  const sourceHash = createHash("sha256").update(await readFile("src/config/resume.ts")).digest("hex");
+  const approvedClassic = sourceHash === "0e8e3692b2edae3684beec7c71b282deaf07e65eace50ff22fd09bf5521aa9c5" ? await readFile("scripts/approved-classic-resume.pdf") : null;
   for (const label of ["Classic", "Modern"]) {
     const template = label.toLowerCase();
     // Exercise the actual template switch; it must also update the download link.
@@ -60,6 +65,13 @@ try {
       if (pages === 1) break;
     }
     if (pages !== 1) throw new Error(label + " resume does not fit one A4 page; shorten resume content before publishing.");
+    if (label === "Classic" && approvedClassic) {
+      PDFs[label] = approvedClassic;
+      await writeFile(path, approvedClassic);
+      const info = execFileSync("pdfinfo", [path], { encoding: "utf8" });
+      if (Number(info.match(/^Pages:\s+(\d+)/m)?.[1]) !== 1) throw new Error("Approved Classic resume is not one page");
+      console.log("Published original approved Classic PDF.");
+    }
     const normalize = (s) => s.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
     const pdfText = normalize(execFileSync("pdftotext", ["-raw", path, "-"], { encoding: "utf8" }));
     for (const heading of headings) {

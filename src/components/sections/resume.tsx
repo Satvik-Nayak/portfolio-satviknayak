@@ -27,7 +27,7 @@ function ResumeBlock({ entry, detail, project = false }: { entry: TextBlock; det
   const linkLine = entry.bullets.find((item) => /^Live (?:Demo|Site): https?:\/\/[^\s|]+ \| GitHub: https?:\/\/[^\s|]+$/.test(item));
   const legacy = linkLine?.match(/^Live (?:Demo|Site): (https?:\/\/[^\s|]+) \| GitHub: (https?:\/\/[^\s|]+)$/);
   const links = [
-    { label: "Live Demo", url: entry.liveDemoUrl ?? legacy?.[1] ?? "" },
+    { label: entry.title.startsWith("FlexiFit") ? "Live Demo" : "Live Site", url: entry.liveDemoUrl ?? legacy?.[1] ?? "" },
     { label: "GitHub", url: entry.githubUrl ?? legacy?.[2] ?? "" },
   ].filter((item) => /^https?:\/\//i.test(item.url));
   return (
@@ -52,8 +52,9 @@ function ResumeHeading({ children }: { children: React.ReactNode }) {
 
 export function ResumeDocument({ template }: { template: ResumeTemplate }) {
   const r = resumeConfig;
-  const clientProjects = r.projectEntries.filter(item => item.title.endsWith(" (Freelance Client Project)"));
-  const keyProjects = r.projectEntries.filter(item => !item.title.endsWith(" (Freelance Client Project)"));
+  const independentSuffix = / \((?:Freelance Client Project|Independent Project)\)$/;
+  const clientProjects = r.projectEntries.filter(item => independentSuffix.test(item.title));
+  const keyProjects = r.projectEntries.filter(item => !independentSuffix.test(item.title));
   const links = [r.linkedinUrl, r.githubUrl, "https://satvik-nayak.github.io/portfolio-satviknayak/"].filter(Boolean);
   const contact = [r.location, r.phone, r.email].filter(Boolean);
   return (
@@ -67,7 +68,7 @@ export function ResumeDocument({ template }: { template: ResumeTemplate }) {
       {r.technicalSkills.length > 0 && <section><ResumeHeading>Technical Skills</ResumeHeading><ul className="ats-skill-list">{r.technicalSkills.map((item, i) => <li key={i}><strong>{item.category}:</strong> {item.details}</li>)}</ul></section>}
       {r.experienceEntries.length > 0 && <section><ResumeHeading>Internship Experience</ResumeHeading>{r.experienceEntries.map((item, i) => <ResumeBlock key={i} entry={item} detail={item.dates} />)}</section>}
       {keyProjects.length > 0 && <section><ResumeHeading>Key Projects</ResumeHeading>{keyProjects.map((item, i) => <ResumeBlock key={i} entry={item} detail={item.technologies} project />)}</section>}
-      {clientProjects.length > 0 && <section><ResumeHeading>Freelance Client Projects</ResumeHeading>{clientProjects.map((item, i) => <ResumeBlock key={i} entry={{ ...item, title: item.title.replace(/ \(Freelance Client Project\)$/, "") }} detail={item.technologies} project />)}</section>}
+      {clientProjects.length > 0 && <section><ResumeHeading>Freelance &amp; Independent Projects</ResumeHeading>{clientProjects.map((item, i) => <ResumeBlock key={i} entry={{ ...item, title: item.title.replace(independentSuffix, "") }} detail={item.technologies} project />)}</section>}
       {r.educationEntries.length > 0 && <section><ResumeHeading>Education</ResumeHeading><ul className="ats-education">{r.educationEntries.map((item, i) => <li key={i}><strong>{item.degree}</strong> – {item.institution}{item.dates && <> | {item.dates}</>}</li>)}</ul></section>}
       {r.certifications.length > 0 && <section><ResumeHeading>Certifications</ResumeHeading><Bullets bullets={r.certifications} /></section>}
       {r.languages.length > 0 && <section><ResumeHeading>Languages</ResumeHeading><p>{r.languages.join(", ")}</p></section>}

@@ -18,7 +18,7 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
   "linkedinUrl": "https://www.linkedin.com/in/satvikankola/",
   "githubUrl": "https://github.com/Satvik-Nayak/",
   "defaultTemplate": "classic",
-  "summary": "2026 Computer Science Engineering graduate with a 15-week software development internship at Edutainer and hands-on experience building full-stack web applications, database-driven systems and AI products. Completed freelance website projects using Next.js, TypeScript and Cloudflare; developed FlexiFit, a real-time AI fitness platform. Seeking full-time Software Engineer, Full-Stack/Frontend or Graduate Engineer Trainee roles in Bengaluru or remotely.",
+  "summary": "2026 Computer Science Engineering graduate with a 15-week software development internship at Edutainer and 5 live deployed web applications using Next.js, React.js, TypeScript, Python, and Cloudflare. Developed FlexiFit (100/100 Desktop Lighthouse across Performance, Accessibility & SEO) and production client websites; grounded in DSA, OOP, DBMS, and REST APIs. Seeking Software Engineer, Full-Stack/Frontend, or Graduate Engineer Trainee roles in Bengaluru or remotely.",
   "technicalSkills": [
     {
       "category": "Languages",
@@ -29,20 +29,20 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       "details": "React.js, Next.js, HTML5, CSS3, Bootstrap, Responsive Web Design"
     },
     {
-      "category": "Backend, Databases & Auth",
-      "details": "Node.js, Flask, REST APIs, MySQL, MongoDB, SQLite, Convex, Cloudflare D1, Clerk Authentication"
+      "category": "Backend, DB & Auth",
+      "details": "Node.js, Flask, REST APIs, MySQL, MongoDB, SQLite, Convex, Cloudflare D1, Clerk Auth"
     },
     {
       "category": "AI / ML & Vision",
-      "details": "Google Gemini API, Vapi AI, MediaPipe, OpenCV, TensorFlow, scikit-learn, NumPy, Pandas, RAG"
+      "details": "Google Gemini API, Vapi AI, MediaPipe, OpenCV, TensorFlow.js, scikit-learn, NumPy, Pandas, RAG"
     },
     {
-      "category": "Cloud, Mobile & Analytics",
+      "category": "Cloud, Mobile & Tools",
       "details": "Git, GitHub, Cloudflare Pages & Workers, Vercel, GitHub Pages, Android Studio (XML), Tableau, Excel"
     },
     {
       "category": "Core CS & Cloud",
-      "details": "Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks, AWS & GCP Fundamentals"
+      "details": "Data Structures & Algorithms, OOP, DBMS, OS, Computer Networks, AWS & GCP Fundamentals"
     }
   ],
   "experienceEntries": [
@@ -51,19 +51,19 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       "dates": "Feb 2026 – May 2026",
       "bullets": [
         "Completed a 15-week hands-on internship building responsive web and mobile modules with HTML5, CSS3, JavaScript, Bootstrap, React.js, Kotlin, and Android Studio.",
-        "Engineered reusable React components with state management and Android XML UIs while practicing structured debugging."
+        "Engineered reusable React components with predictable state management and Android XML UIs while practicing structured debugging."
       ]
     }
   ],
   "projectEntries": [
     {
       "title": "FlexiFit – AI-Powered Fitness Coach",
-      "technologies": "React.js, Python, Node.js, Convex, Clerk, Vapi AI, Google Gemini API, MediaPipe, OpenCV, TensorFlow",
+      "technologies": "React.js, Python, Node.js, Convex, Clerk, Vapi AI, Google Gemini API, MediaPipe, OpenCV, TensorFlow.js",
       "liveDemoUrl": "https://project-flexit.vercel.app/",
       "githubUrl": "https://github.com/Satvik-Nayak/Flexifit",
       "bullets": [
-        "Built an interactive AI fitness platform delivering real-time camera pose tracking, rep counting, and exercise form feedback.",
-        "Integrated Gemini and Vapi voice coaching for personalized workout/diet plans with Clerk auth and Convex storage."
+        "Engineered real-time camera pose tracking across 7 yoga pose models and 2 workout rep-counting engines (push-ups, squats) with live form feedback.",
+        "Integrated Gemini & Vapi voice coaching across 8 Next.js routes with Clerk auth and indexed Convex tables, scoring 100/100 Desktop Lighthouse in Performance, Accessibility & SEO (0.3s FCP, 0 CLS)."
       ]
     },
     {
@@ -72,7 +72,7 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       "liveDemoUrl": "https://satvik-nayak.github.io/portfolio-satviknayak/",
       "githubUrl": "https://github.com/Satvik-Nayak/portfolio-satviknayak",
       "bullets": [
-        "Built a developer portfolio with project case studies, GitHub activity, editable ATS resume templates, and an authenticated CMS."
+        "Built a portfolio (95 Performance / 100 SEO Desktop Lighthouse) with live GitHub activity, 2 ATS resume templates, and an authenticated Cloudflare Workers CMS (SHA-256 auth, CSP, 8h sessions) managing 8 config modules."
       ]
     },
     {
@@ -81,7 +81,7 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       "liveDemoUrl": "",
       "githubUrl": "",
       "bullets": [
-        "College Management System (React.js, Node.js, MySQL): Academic portal with student records, role-based access, reporting, and admin dashboard.",
+        "College Management System (React.js, Node.js, MySQL): Academic portal with relational schemas, role-based access, reporting, and admin dashboard.",
         "TransRent – Vehicle Rental System (Java, MySQL, HTML/CSS): Vehicle search, comparison, auth, booking, availability tracking, and inventory workflows."
       ]
     },
@@ -91,17 +91,17 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       "liveDemoUrl": "https://divine-stay.pages.dev/",
       "githubUrl": "https://github.com/Satvik-Nayak/divine-stay",
       "bullets": [
-        "Developed a responsive homestay website with 360° virtual tours, property media, travel guide, and WhatsApp enquiries.",
-        "Implemented owner/manager workflows via Cloudflare Workers for room rates, seasonal offers, and review approvals."
+        "Delivered a production homestay site (98 Performance / 100 SEO Desktop Lighthouse, 29ms TTFB on Cloudflare Pages) with 11 interactive 360° scenes, 11 travel-guide cards, and WhatsApp enquiries.",
+        "Implemented Cloudflare Workers manager controls for room rates, seasonal offers, and review moderation alongside 6 light/dark themes."
       ]
     },
     {
-      "title": "SN Tech Solutions – Business Portal (Freelance Client Project)",
+      "title": "SN Tech Solutions – Business Portal (Independent Project)",
       "technologies": "Next.js, TypeScript, Responsive Web Design",
       "liveDemoUrl": "https://www.sntechsolutions.in/",
       "githubUrl": "https://github.com/Satvik-Nayak/SN-Tech-Solutions",
       "bullets": [
-        "Engineered and deployed a mobile-friendly service catalogue and customer enquiry portal for SN Tech Solutions."
+        "Engineered a mobile-friendly service catalogue and quote-enquiry portal (97 Performance / 100 Accessibility / 100 SEO Lighthouse, 10 UI themes; college-era independent showcase)."
       ]
     }
   ],
@@ -124,9 +124,9 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
   ],
   "certifications": [
     "Deloitte Australia Data Analytics Job Simulation (Forage, Jul 2026 — Excel & Tableau)",
+    "Web Development (Internshala)",
     "Python Programming for Academic Projects (Govt. College, Rajahmundry)",
-    "Java Programming & C Programming (DataFlair)",
-    "Web Development (Internshala)"
+    "Java Programming & C Programming (DataFlair)"
   ],
   "languages": [
     "English",

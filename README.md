@@ -66,7 +66,7 @@ src/
 ## Updating Personal Information, Placeholders & Assets
 
 - **Profile Photo**: Place your headshot inside `public/images/` and update `siteConfig.profileImagePath` in `src/config/site.ts`.
-- **Resume PDF**: Edit `src/config/resume.ts` (or the ATS resume in the owner CMS). The GitHub Pages workflow renders the Classic and Modern PDFs directly from the exported resume page, verifies each is one A4 page with selectable text, and publishes versioned download URLs. The old PDF URLs remain available as aliases to the current default template. The legacy `siteConfig.resumePdfPath` upload is no longer used by the resume download buttons. Outside the Pages build, use the browser Save as PDF / Print action.
+- **Resume PDF**: Edit `src/config/resume.ts` (or the ATS resume in the owner CMS). The GitHub Pages workflow renders the Classic and Modern PDFs directly from the exported resume page, verifies each is one A4 page with selectable text, and publishes versioned download URLs. The old PDF URLs remain available as aliases to the current default template. The supplied approved Classic PDF is published unchanged while its matching resume configuration is current; later resume edits automatically regenerate both templates. The legacy `siteConfig.resumePdfPath` upload is no longer used by the resume download buttons. Outside the Pages build, use the browser Save as PDF / Print action.
 - **Edutainer Internship & Workshops**: Update experience and workshop details in `src/config/experience.ts`.
 - **Project GitHub / Demo Links & Screenshots**: Update `githubUrl`, `liveDemoUrl`, and `thumbnailPath` in `src/config/projects.ts`.
 - **SN Tech Solutions Logo & Services**: Update `src/config/services.ts` and `public/images/sntech-logo-placeholder.svg`.
