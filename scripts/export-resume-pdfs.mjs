@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { readFile, stat, writeFile, mkdir } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { execFileSync } from "node:child_process";
-import { chromium } from "playwright";
+import { chromium } from "playwright-core";
 
 // Render the real, exported page with its existing print stylesheet and current
 // CMS content. No duplicate resume layout or text is maintained here.
@@ -29,7 +29,7 @@ const server = createServer(async (req, res) => {
 await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
 let browser;
 try {
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ channel: "chrome", headless: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 1000 }, colorScheme: "light" });
   const url = `http://127.0.0.1:${server.address().port}${base}/resume/`;
   const response = await page.goto(url, { waitUntil: "load" });
