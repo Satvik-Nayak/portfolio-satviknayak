@@ -3,11 +3,19 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Download, Eye, Printer } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { resumeConfig } from "@/config/resume";
 import { publicAsset } from "@/lib/hosting";
 
 export type ResumeTemplate = "classic" | "modern";
+
+const pdfVersion = process.env.NEXT_PUBLIC_RESUME_PDF_VERSION;
+function resumePdf(template: ResumeTemplate) {
+  const label = template === "classic" ? "Classic" : "Modern";
+  return {
+    href: publicAsset(`/resume/Satvik_Nayak_Resume_${label}-${pdfVersion}.pdf`),
+    filename: `Satvik_Nayak_Resume_${label}.pdf`,
+  };
+}
 
 type TextBlock = { readonly title: string; readonly bullets: readonly string[]; readonly liveDemoUrl?: string; readonly githubUrl?: string };
 function Bullets({ bullets }: { bullets: readonly string[] }) {
@@ -91,6 +99,7 @@ export function ResumeSection({ standalone = false }: { standalone?: boolean }) 
     window.print();
     document.title = previous;
   };
+  const pdf = pdfVersion ? resumePdf(template) : null;
   return (
     <section id="resume" className={`resume-area ${standalone ? "resume-standalone" : ""}`}>
       <div className="resume-container">
@@ -102,7 +111,7 @@ export function ResumeSection({ standalone = false }: { standalone?: boolean }) 
           </div>
           <div className="resume-actions">
             {standalone ? <button className="resume-primary" type="button" onClick={print}><Printer size={17} aria-hidden="true" /> Save as PDF / Print</button> : <Link className="resume-primary" href={`/resume?template=${template}`}><Eye size={17} aria-hidden="true" /> View &amp; save resume</Link>}
-            {siteConfig.resumePdfPath && <a className="resume-secondary" href={publicAsset(siteConfig.resumePdfPath)} download><Download size={17} aria-hidden="true" /> Download PDF</a>}
+            {pdf ? <a className="resume-secondary" href={pdf.href} download={pdf.filename}><Download size={17} aria-hidden="true" /> Download PDF</a> : standalone ? <button className="resume-secondary" type="button" onClick={print}><Download size={17} aria-hidden="true" /> Download PDF (print)</button> : <Link className="resume-secondary" href={`/resume?template=${template}`}><Download size={17} aria-hidden="true" /> Save PDF</Link>}
           </div>
         </div>
         <div className="no-print resume-template-control" aria-label="Resume template">

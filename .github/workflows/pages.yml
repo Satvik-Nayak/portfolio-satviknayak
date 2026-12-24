@@ -34,9 +34,20 @@ jobs:
           NEXT_PUBLIC_GITHUB_PAGES: "1"
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_RESUME_PDF_VERSION: ${{ github.sha }}
         run: |
           rm -r src/app/api src/app/opengraph-image.tsx
           npm run build
+      - name: Install PDF rendering tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Generate and validate both resume PDFs
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_RESUME_PDF_VERSION: ${{ github.sha }}
+        run: node scripts/export-resume-pdfs.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
