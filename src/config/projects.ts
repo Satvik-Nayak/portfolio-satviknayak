@@ -43,6 +43,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "TypeScript",
       "TensorFlow.js",
       "MoveNet",
+      "Node.js",
       "Convex",
       "Clerk",
       "Vapi AI",
@@ -51,8 +52,7 @@ export const projects: ProjectItem[] = /* cms:projects:start */
     "additionalTech": [
       "Python",
       "OpenCV",
-      "MediaPipe",
-      "Node.js"
+      "MediaPipe"
     ],
     "highlights": [
       "Real-time camera-based pose tracking",
