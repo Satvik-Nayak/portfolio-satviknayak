@@ -36,56 +36,58 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "Full-Stack",
       "Web"
     ],
-    "description": "FlexiFit is an AI-powered fitness application designed to deliver intelligent, personalized and interactive fitness experiences by combining modern web technologies with artificial intelligence.",
+    "description": "An AI fitness application that tracks push-ups and squats, coaches seven yoga poses in real time, and generates personalized workout and diet plans through a voice assistant.",
     "techStack": [
+      "Next.js",
       "React.js",
-      "Python",
-      "Node.js",
+      "TypeScript",
+      "TensorFlow.js",
+      "MoveNet",
       "Convex",
       "Clerk",
       "Vapi AI",
       "Google Gemini AI"
     ],
     "additionalTech": [
+      "Python",
       "OpenCV",
       "MediaPipe",
-      "TensorFlow"
+      "Node.js"
     ],
     "highlights": [
-      "AI-powered fitness assistance",
-      "Personalized fitness experiences",
-      "Voice-based AI interaction",
-      "User authentication",
-      "Intelligent fitness recommendations",
-      "Modern responsive user interface",
-      "Computer vision and exercise tracking concepts"
+      "Real-time camera-based pose tracking",
+      "Push-up and squat rep counting with live form feedback",
+      "Seven guided yoga poses with hold timers and scores",
+      "AI-generated workout and diet plans via voice or form",
+      "Clerk authentication and Convex plan storage",
+      "Browser-based TensorFlow.js inference and session history"
     ],
     "githubUrl": "https://github.com/Satvik-Nayak/Flexifit",
     "liveDemoUrl": "https://project-flexit.vercel.app",
     "isLiveConfigured": true,
     "thumbnailPath": "/images/projects/flexifit.jpg",
     "caseStudy": {
-      "problemStatement": "Many individuals struggle to maintain consistent workout routines without personalized coaching, interactive guidance, or real-time posture awareness, while personal training remains inaccessible or expensive.",
-      "solution": "FlexiFit combines a responsive React.js web interface, Clerk authentication, Convex backend synchronization, and AI services (Google Gemini AI and Vapi AI) to deliver personalized workout guidance and voice-driven interactions, alongside computer vision exploration using OpenCV, MediaPipe, and TensorFlow.",
+      "problemStatement": "People exercising at home often lack a way to count repetitions, check their form, and follow a plan tailored to their goals.",
+      "solution": "Built a unified Next.js fitness platform with three modules: an AI program coach, a workout tracker for push-ups and squats, and a yoga trainer for seven supported poses. MoveNet and TensorFlow.js run pose detection and classification in the browser for real-time feedback, while Gemini and Vapi support personalized planning.",
       "architecture": [
-        "Presentation Layer: Responsive React.js UI for workout plans, user onboarding, and AI interaction views.",
-        "Identity & Access: Clerk authentication managing user sessions and personalized profile access.",
-        "Data & Backend Services: Node.js and Convex reactive backend handling user state and fitness plan records.",
-        "AI & Voice Orchestration: Google Gemini AI for tailored fitness recommendations and Vapi AI for conversational voice interactions.",
-        "Computer Vision Module (Python): OpenCV, MediaPipe, and TensorFlow exploration for exercise pose and movement tracking concepts."
+        "Frontend: Next.js and React with dedicated workout, yoga, program generation, and profile routes.",
+        "Computer vision: MoveNet pose detection and custom TensorFlow.js classifiers process video frames locally in the browser with WebGL acceleration.",
+        "Workout engine: Repetition counting, exercise rules, joint-angle overlays, and form feedback for push-ups and squats.",
+        "Yoga engine: Seven supported poses with skeleton feedback, confidence scoring, hold timers, and pose tutorials.",
+        "Identity and data: Clerk authentication, Convex plan persistence, and local workout and yoga session history.",
+        "AI coaching: Google Gemini generates tailored fitness and diet plans, with Vapi supporting conversational voice input."
       ],
       "implementedFeatures": [
-        "Modern responsive user interface in React.js",
-        "User authentication flow via Clerk",
-        "Backend data storage and state workflows with Node.js and Convex",
-        "AI-generated personalized fitness recommendations using Google Gemini AI",
-        "Voice-based AI interaction concepts integrated with Vapi AI",
-        "Python computer vision prototypes using OpenCV, MediaPipe, and TensorFlow"
+        "Real-time push-up and squat repetition counting with live form advice and joint-angle overlays.",
+        "Seven yoga poses: Tree, Chair, Cobra, Warrior III, Downward Dog, Triangle, and Shoulderstand.",
+        "Camera-based yoga pose classification, skeleton overlays, hold timers, best scores, and tutorials.",
+        "Workout video upload mode and CSV keypoint recording.",
+        "Personalized workout and diet plan generation via voice or form with Gemini and Vapi.",
+        "Authenticated profile, saved fitness plans, and session history."
       ],
       "proposedFeatures": [
-        "Unified browser-to-Python real-time pose correction feedback stream",
         "Longitudinal workout adherence analytics dashboard",
-        "Adaptive progressive overload scheduling driven by historical session logs"
+        "Adaptive progression based on historical session logs"
       ],
       "futureEnhancements": [
         "Mobile companion experience with offline workout caching",
