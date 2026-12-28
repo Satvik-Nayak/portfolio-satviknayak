@@ -1,5 +1,5 @@
 import React from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { publicAsset } from "@/lib/hosting";
@@ -9,11 +9,11 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Badge } from "@/components/ui/badge";
 
-export const metadata: Metadata = {
-  title: "Tech Notes & Articles",
-  description:
-    "Engineering articles and technical notes by Satvik Nayak on full-stack development, AI integration, and SN Tech Solutions.",
-};
+export const metadata = pageMetadata(
+  "Engineering & Technology Articles",
+  "Technical articles and engineering notes by Satvik Nayak about full-stack software development, AI integration and practical technology projects.",
+  "blog"
+);
 
 export default function BlogPage() {
   return (
