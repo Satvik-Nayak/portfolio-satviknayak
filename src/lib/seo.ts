@@ -21,7 +21,7 @@ export const personId = pageUrl() + "#person";
 export const websiteId = pageUrl() + "#website";
 export const profileImageUrl = assetUrl(siteConfig.profileImagePath);
 
-export function pageMetadata(title: string, description: string, path = "", image = siteConfig.profileImagePath): Metadata {
+export function pageMetadata(title: string, description: string, path = "", image: string = siteConfig.profileImagePath): Metadata {
   const canonical = pageUrl(path);
   const fullTitle = path ? `${title} | ${siteConfig.name}` : title;
   const imageUrl = assetUrl(image);
