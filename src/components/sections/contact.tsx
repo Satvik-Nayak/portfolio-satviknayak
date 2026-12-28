@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
+
 import { isGitHubPages } from "@/lib/hosting";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -78,6 +80,7 @@ export function ContactSection() {
     )}`;
 
     if (isGitHubPages) {
+      trackEvent("enquiry_intent");
       window.location.href = mailto;
       return;
     }
@@ -106,6 +109,7 @@ export function ContactSection() {
         return;
       }
 
+      trackEvent("generate_lead");
       reset();
       setSubmitState({
         type: "success",

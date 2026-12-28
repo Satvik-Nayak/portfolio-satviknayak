@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WebsiteAnalytics } from "@/components/website-analytics";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { isGitHubPages } from "@/lib/hosting";
@@ -142,6 +143,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }}
         />
         <ThemeProvider>{children}</ThemeProvider>
+        <WebsiteAnalytics />
       </body>
     </html>
   );

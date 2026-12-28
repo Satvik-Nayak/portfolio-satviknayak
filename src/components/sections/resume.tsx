@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { Download, Eye, Printer } from "lucide-react";
@@ -95,6 +97,7 @@ export function ResumeSection({ standalone = false }: { standalone?: boolean }) 
     }
   };
   const print = () => {
+    trackEvent("resume_print", { template });
     const previous = document.title;
     document.title = `${resumeConfig.name} - Resume - ${template === "classic" ? "Classic" : "Modern"}`;
     window.print();
