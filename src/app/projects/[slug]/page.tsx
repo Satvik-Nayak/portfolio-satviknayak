@@ -1,6 +1,7 @@
 import { publicAsset } from "@/lib/hosting";
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,12 +31,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  if (!project) return { title: "Project Not Found" };
+  if (!project) return { title: "Project Not Found", robots: { index: false, follow: true } };
 
-  return {
-    title: project.title,
-    description: project.description,
-  };
+  return pageMetadata(project.title, project.description, `projects/${project.slug}`, project.thumbnailPath);
 }
 
 export default async function ProjectDetailPage({
