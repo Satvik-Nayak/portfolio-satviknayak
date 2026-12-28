@@ -1,5 +1,5 @@
 // Set a real measurement ID in this file after creating the GA4 web stream.
-const configuredId = "";
+const configuredId = "G-1WTM5XRB2J";
 export const analyticsId = /^G-[A-Z0-9]{6,20}$/.test(configuredId) ? configuredId : "";
 export const analyticsKey = "portfolio-analytics-consent-v1";
 const cookiePrefix = "portfolio";
