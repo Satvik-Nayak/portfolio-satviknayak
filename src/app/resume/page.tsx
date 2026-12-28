@@ -1,16 +1,16 @@
 import React from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ResumeSection } from "@/components/sections/resume";
 
-export const metadata: Metadata = {
-  title: "Resume",
-  description:
-    "ATS-friendly digital resume for Satvik Nayak — Software Developer and Computer Science Engineering graduate (2026).",
-};
+export const metadata = pageMetadata(
+  "Resume",
+  "ATS-friendly resume of Satvik Nayak, 2026 Computer Science Engineering graduate from Ankola, with software development internship and full-stack project experience.",
+  "resume"
+);
 
 export default function ResumePage() {
   return (
