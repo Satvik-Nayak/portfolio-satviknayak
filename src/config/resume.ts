@@ -18,7 +18,7 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
   "linkedinUrl": "https://www.linkedin.com/in/satvikankola/",
   "githubUrl": "https://github.com/Satvik-Nayak/",
   "defaultTemplate": "classic",
-  "summary": "2026 Computer Science Engineering graduate with a 15-week software development internship at Edutainer and 5 live deployed web applications using Next.js, React.js, TypeScript, Python, and Cloudflare. Developed FlexiFit (100/100 Desktop Lighthouse across Performance, Accessibility & SEO) and production client websites; grounded in DSA, OOP, DBMS, and REST APIs. Seeking Software Engineer, Full-Stack/Frontend, or Graduate Engineer Trainee roles in Bengaluru or remotely.",
+  "summary": "2026 Computer Science Engineering graduate with a 15-week software development internship at Edutainer and 6 live projects using Next.js, React.js, TypeScript, Python, and Cloudflare. Developed FlexiFit (100/100 Desktop Lighthouse across Performance, Accessibility & SEO) and production client websites; grounded in DSA, OOP, DBMS, and REST APIs. Seeking Software Engineer, Full-Stack/Frontend, or Graduate Engineer Trainee roles in Bengaluru or remotely.",
   "technicalSkills": [
     {
       "category": "Languages",
