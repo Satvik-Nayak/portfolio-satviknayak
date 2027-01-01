@@ -45,7 +45,7 @@ export const siteConfig = (/* cms:siteConfig:start */
     "paragraphs": [
       "I'm Satvik Nayak, a 2026 Computer Science and Engineering graduate from Anjuman Institute of Technology and Management, Bhatkal (VTU), with hands-on software development experience through a 15-week internship at Edutainer.",
       "I build responsive full-stack applications using React.js, Next.js, TypeScript, JavaScript, Python, Node.js, REST APIs and database technologies. My work covers frontend development, backend integration, authentication, database management, testing and cloud deployment.",
-      "My recent projects include Vistara Trails, a travel booking platform with custom itineraries, group-based pricing, 74 destinations and a Cloudflare D1 admin dashboard; and Jayadeva Construction, a business website with dynamic project listings, billing and quotation management.",
+      "My portfolio showcases 6 live projects. Recent projects include Vistara Trails, a travel booking platform with custom itineraries, group-based pricing, 74 destinations and a Cloudflare D1 admin dashboard; and Jayadeva Construction, a business website with dynamic project listings, billing and quotation management.",
       "I have also worked on FlexiFit, an AI-powered fitness coach, Divine Nest Homestay, the SN Tech Solutions business portal, and my portfolio with an authenticated content management system. These projects have helped me apply computer science fundamentals to practical business requirements.",
       "I'm seeking full-time Software Engineer, Full-Stack Developer or Graduate Engineer Trainee opportunities in Bengaluru or remotely, where I can contribute to real software delivery and continue growing as an engineer."
     ],
