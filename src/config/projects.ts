@@ -304,6 +304,122 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "futureEnhancements": []
     },
     "galleryPaths": []
+  },
+  {
+    "slug": "vistara-trails",
+    "title": "Vistara Trails – Full-Stack Travel Booking Platform",
+    "category": "Full-Stack Web Development",
+    "filterTags": [
+      "Full Stack",
+      "Web Development",
+      "Travel and Tourism",
+      "Cloudflare",
+      "React"
+    ],
+    "description": "A full-stack travel booking and management platform designed for Vistara Trails, a tourism company based in Uttara Kannada, Karnataka. The platform features destination discovery, customizable itineraries, dynamic group-based package pricing, vehicle booking, customer enquiry tracking, and a centralized administration dashboard, backed by Cloudflare D1 and deployed on Cloudflare Pages.",
+    "techStack": [
+      "React.js",
+      "JavaScript",
+      "Node.js",
+      "Cloudflare Pages",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "SQLite"
+    ],
+    "additionalTech": [
+      "HTML5",
+      "CSS3",
+      "Vite",
+      "GSAP",
+      "ScrollTrigger",
+      "Lenis Smooth Scroll",
+      "REST API",
+      "WhatsApp Integration",
+      "Git and GitHub"
+    ],
+    "highlights": [
+      "74 tourist destinations across 8 regions of Karnataka",
+      "Custom multi-destination trip planner",
+      "Dynamic group-size package pricing",
+      "Secure administrator dashboard",
+      "Database-backed booking and enquiry management",
+      "English and Kannada language support",
+      "Responsive mobile-first design",
+      "Cloudflare cloud deployment",
+      "20 successfully passed automated tests"
+    ],
+    "githubUrl": null,
+    "liveDemoUrl": "https://vistara-trails.pages.dev",
+    "isLiveConfigured": true,
+    "thumbnailPath": "/uploads/7034babb-ffe6-4c78-acae-4e94f54f9dd7.webp",
+    "caseStudy": {
+      "problemStatement": "Traditional travel businesses often rely on manual booking enquiries, WhatsApp conversations, spreadsheets, and fixed tour packages. This makes managing personalized itineraries, flexible group pricing, customer records, and booking statuses difficult. Vistara Trails required a centralized digital platform to simplify customer travel planning and business administration.",
+      "solution": "Developed a full-stack travel management platform that allows customers to explore destinations, build custom itineraries, select vehicles, view tour packages, receive group-based pricing estimates, and submit travel enquiries. An integrated administrator dashboard enables the travel company to manage bookings, destinations, packages, pricing, vehicles, customer reviews, and business information through a centralized system.",
+      "architecture": [
+        "Frontend: React.js and Vite",
+        "Backend: Cloudflare Workers-compatible Pages Functions",
+        "Production Database: Cloudflare D1",
+        "Local Development Database: SQLite",
+        "Authentication: Password hashing and secure session management",
+        "Communication: REST APIs and WhatsApp integration",
+        "Hosting: Cloudflare Pages",
+        "Animations: GSAP, ScrollTrigger and Lenis",
+        "Version Control: Git and GitHub"
+      ],
+      "implementedFeatures": [
+        "Responsive travel booking website",
+        "Searchable Karnataka destination directory",
+        "Individual destination detail pages",
+        "Custom multi-destination itinerary planner",
+        "Tour package and Tour Offers management",
+        "Dynamic pricing based on number of travellers",
+        "Custom Standard and Premium package tiers",
+        "Administrator-defined trip categories",
+        "School and college group tour enquiries",
+        "Vehicle booking enquiries",
+        "Hotel and room preference selection",
+        "WhatsApp enquiry integration",
+        "Unique booking ID and private booking tracking",
+        "Booking status and payment status management",
+        "Administrator authentication",
+        "Destination and package CRUD operations",
+        "Image upload and management",
+        "Customer review moderation",
+        "Booking statistics dashboard",
+        "English and Kannada language switching",
+        "SEO-friendly pages and XML sitemap",
+        "Database-backed enquiry storage"
+      ],
+      "proposedFeatures": [
+        "Online payment gateway integration",
+        "Automated booking confirmation emails and SMS",
+        "Customer registration and login",
+        "Downloadable booking invoices and receipts",
+        "Google Maps itinerary integration",
+        "Real-time hotel and vehicle availability",
+        "Discount coupons and promotional offers"
+      ],
+      "futureEnhancements": [
+        "AI-powered personalized itinerary recommendations",
+        "Android and iOS mobile applications",
+        "GPS-based vehicle tracking",
+        "Multi-vendor travel marketplace",
+        "Driver and travel partner dashboards",
+        "Advanced revenue analytics and reporting",
+        "Expansion of destination coverage across India",
+        "Automated travel quotation generation",
+        "Customer loyalty and referral programs"
+      ]
+    },
+    "galleryPaths": [
+      "/uploads/57f3c9b0-45c1-4f73-ae06-5e005ebd8482.webp",
+      "/uploads/8c3429de-e726-4f9f-a502-3e914b1718a1.webp",
+      "/uploads/d0e5733b-a4b3-40fc-8578-2921feeeef9f.webp",
+      "/uploads/63310a50-9b15-4de7-ab45-99fdfa0074e8.webp",
+      "/uploads/1131dc8e-2902-4b19-a582-860b74b62bea.webp",
+      "/uploads/b9bf18aa-1b24-4e39-80a0-f1e781a87583.webp",
+      "/uploads/9abca8f6-86af-4fcf-aa19-c49d18e5dcb5.webp"
+    ]
   }
 ]
 /* cms:projects:end */;
