@@ -76,16 +76,6 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       ]
     },
     {
-      "title": "Full-Stack & Database Academic Systems",
-      "technologies": "",
-      "liveDemoUrl": "",
-      "githubUrl": "",
-      "bullets": [
-        "College Management System (React.js, Node.js, MySQL): Academic portal with relational schemas, role-based access, reporting, and admin dashboard.",
-        "TransRent – Vehicle Rental System (Java, MySQL, HTML/CSS): Vehicle search, comparison, auth, booking, availability tracking, and inventory workflows."
-      ]
-    },
-    {
       "title": "Divine Nest Homestay – Booking & Content Management Website (Freelance Client Project)",
       "technologies": "HTML5, CSS3, JavaScript, Cloudflare Pages, Cloudflare Workers",
       "liveDemoUrl": "https://divine-stay.pages.dev/",
@@ -102,6 +92,17 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       "githubUrl": "https://github.com/Satvik-Nayak/SN-Tech-Solutions",
       "bullets": [
         "Engineered a mobile-friendly service catalogue and quote-enquiry portal (97 Performance / 100 Accessibility / 100 SEO Lighthouse, 10 UI themes; college-era independent showcase)."
+      ]
+    },
+    {
+      "title": "Vistara Trails – Full-Stack Travel Booking Platform",
+      "technologies": "React.js, JavaScript, Node.js, Cloudflare Pages, D1, REST APIs, GSAP",
+      "liveDemoUrl": "https://vistara-trails.pages.dev/",
+      "githubUrl": "https://github.com/Satvik-Nayak/vistara-trails",
+      "bullets": [
+        "Developed a full-stack travel booking platform featuring 74 tourist destinations, custom itinerary planning and dynamic group-based package pricing.",
+        "Implemented secure admin authentication, REST APIs, customer enquiry tracking, and CRUD operations using Cloudflare D1.",
+        "Deployed a responsive bilingual website on Cloudflare Pages and validated backend functionality through 20 automated tests."
       ]
     }
   ],
