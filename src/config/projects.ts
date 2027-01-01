@@ -98,116 +98,6 @@ export const projects: ProjectItem[] = /* cms:projects:start */
     "galleryPaths": []
   },
   {
-    "slug": "attendance-management-system",
-    "title": "Attendance Management System",
-    "category": "Software Development / Database Management",
-    "filterTags": [
-      "Software",
-      "Database",
-      "Web"
-    ],
-    "description": "A software solution designed to simplify attendance recording, management and reporting through a centralized digital system.",
-    "techStack": [
-      "PHP",
-      "MySQL",
-      "HTML5",
-      "CSS3",
-      "JavaScript"
-    ],
-    "additionalTech": [],
-    "highlights": [
-      "Digital attendance management",
-      "Student record management",
-      "Database integration",
-      "Attendance reports",
-      "Administrative efficiency"
-    ],
-    "githubUrl": null,
-    "liveDemoUrl": null,
-    "isLiveConfigured": false,
-    "thumbnailPath": "/images/projects/attendance.jpg",
-    "caseStudy": {
-      "problemStatement": "Manual paper-based attendance tracking is time-consuming, prone to transcription errors, and makes generating periodic attendance summaries slow for educators and administrators.",
-      "solution": "A centralized web-based Attendance Management System backed by MySQL to digitize student records, daily attendance entry, and automated report generation.",
-      "architecture": [
-        "Frontend Interface: HTML5, CSS3, and JavaScript forms for marking and reviewing attendance.",
-        "Application Logic: PHP server-side scripts handling authentication and attendance workflows.",
-        "Database Layer: Relational MySQL schema storing student records and date-wise attendance logs."
-      ],
-      "implementedFeatures": [
-        "Centralized digital attendance entry",
-        "Student record management",
-        "MySQL database persistence",
-        "Structured attendance reports"
-      ],
-      "proposedFeatures": [
-        "Automated threshold alerts for low-attendance notifications",
-        "CSV/PDF batch export templates"
-      ],
-      "futureEnhancements": [
-        "Optional biometric or QR-assisted check-in integration",
-        "Department-wide summary analytics"
-      ]
-    },
-    "galleryPaths": []
-  },
-  {
-    "slug": "college-management-system",
-    "title": "College Management System",
-    "category": "Full-Stack Development",
-    "filterTags": [
-      "Full-Stack",
-      "Database",
-      "Web"
-    ],
-    "description": "A centralized digital management system designed to streamline academic and administrative operations within educational institutions.",
-    "techStack": [
-      "React.js",
-      "Node.js",
-      "JavaScript",
-      "MySQL",
-      "HTML5",
-      "CSS3"
-    ],
-    "additionalTech": [],
-    "highlights": [
-      "Student information management",
-      "Secure authentication",
-      "Role-based access control",
-      "Academic record management",
-      "Automated reporting",
-      "Administrative dashboard"
-    ],
-    "githubUrl": null,
-    "liveDemoUrl": null,
-    "isLiveConfigured": false,
-    "thumbnailPath": "/images/projects/college.jpg",
-    "caseStudy": {
-      "problemStatement": "Educational institutions often manage student profiles, academic records, and administrative notices across disconnected spreadsheets and manual registers.",
-      "solution": "A unified digital platform supporting role-based access control, structured student and academic record management, and administrative dashboards.",
-      "architecture": [
-        "Client Dashboard: Role-aware responsive web interface for students, faculty, and administrators.",
-        "Auth & RBAC Layer: Secure authentication enforcing role-based permissions.",
-        "Data Layer: Centralized relational storage for student information and academic records."
-      ],
-      "implementedFeatures": [
-        "Student information management module",
-        "Secure login and role-based access control",
-        "Academic record management workflows",
-        "Administrative dashboard and reporting views"
-      ],
-      "proposedFeatures": [
-        "Fee ledger and examination timetable automation",
-        "Parent portal read-only access"
-      ],
-      "futureEnhancements": [
-        "Cloud deployment with automated daily database backups",
-        "Institution-wide notification center"
-      ]
-    },
-    "galleryPaths": []
-  },
-  {
     "slug": "sn-tech-solutions-website",
     "title": "SN Tech Solutions Business Website",
     "category": "Freelance Client Project / Business Website",
@@ -420,6 +310,106 @@ export const projects: ProjectItem[] = /* cms:projects:start */
       "/uploads/b9bf18aa-1b24-4e39-80a0-f1e781a87583.webp",
       "/uploads/9abca8f6-86af-4fcf-aa19-c49d18e5dcb5.webp"
     ]
+  },
+  {
+    "slug": "jayadeva-construction",
+    "title": "Jayadeva Construction – Construction & Business Management Platform",
+    "category": "Full-Stack Web Development",
+    "filterTags": [
+      "Full Stack",
+      "Web Development",
+      "Business Website",
+      "Construction",
+      "Cloudflare"
+    ],
+    "description": "A responsive full-stack business website developed for Jayadeva Construction, a construction, structural engineering and interior design company serving coastal Karnataka. The platform features an interactive interiors gallery, construction service directory, WhatsApp quotation enquiries, dynamic project listings and a database-backed administration dashboard for managing projects, bills and quotations.",
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "SQLite",
+      "REST API"
+    ],
+    "additionalTech": [
+      "Git",
+      "GitHub",
+      "GitHub Pages",
+      "GitHub Actions",
+      "WhatsApp Integration",
+      "Responsive Web Design",
+      "Intersection Observer API",
+      "Local Storage"
+    ],
+    "highlights": [
+      "Responsive construction and interior design website",
+      "Dynamic ongoing and completed project listings",
+      "Interactive gallery featuring 13 interior design references",
+      "Searchable directory of 24 construction terms",
+      "Multiple light and dark themes",
+      "WhatsApp quotation enquiry with live preview",
+      "Administrator authentication and project management",
+      "Database-backed billing and quotation management",
+      "Automated deployment using GitHub Actions"
+    ],
+    "githubUrl": "https://github.com/Satvik-Nayak/jayadev-construction-website",
+    "liveDemoUrl": "https://satvik-nayak.github.io/jayadev-construction-website/",
+    "isLiveConfigured": true,
+    "thumbnailPath": "/uploads/95de3a33-626b-42ca-967f-933673168951.webp",
+    "caseStudy": {
+      "problemStatement": "Construction businesses often depend on manual enquiries, offline project portfolios and traditional billing processes. Managing project updates, customer quotations and business documents without a centralized digital platform can make operations inefficient and limit online visibility.",
+      "solution": "Developed a modern construction business website integrated with an administration dashboard. Customers can explore construction services, browse interior design references, view ongoing and completed projects, and submit customized quotation enquiries through WhatsApp. Administrators can manage project listings, billing documents and quotations using a Cloudflare D1 database.",
+      "architecture": [
+        "Frontend: HTML5, CSS3 and JavaScript",
+        "Backend: Cloudflare Workers",
+        "Database: Cloudflare D1",
+        "API: REST API",
+        "Authentication: Administrator session management",
+        "Frontend Hosting: GitHub Pages",
+        "Backend Hosting: Cloudflare Workers",
+        "CI/CD: GitHub Actions",
+        "Communication: WhatsApp Integration"
+      ],
+      "implementedFeatures": [
+        "Responsive business website",
+        "Construction service directory",
+        "Ongoing and completed project management",
+        "Dynamic public project listings through REST API",
+        "Interactive interior gallery with category filters",
+        "Image lightbox viewer",
+        "Searchable construction terminology",
+        "Construction contract comparison",
+        "Multiple website themes",
+        "Structural engineer profile",
+        "Service location directory",
+        "Interactive quotation request form",
+        "Live WhatsApp message preview",
+        "Administrator authentication",
+        "Billing and quotation management",
+        "Database-backed document storage",
+        "Automated GitHub Pages deployment"
+      ],
+      "proposedFeatures": [
+        "Online construction cost estimator",
+        "Customer login and project tracking",
+        "Digital payment integration",
+        "Automated email notifications",
+        "Construction milestone tracking",
+        "Downloadable project reports"
+      ],
+      "futureEnhancements": [
+        "AI-powered construction cost estimation",
+        "3D building visualization",
+        "Material and inventory management",
+        "Contractor and employee management",
+        "Advanced financial reporting",
+        "Supplier and vendor management",
+        "Dedicated mobile application",
+        "Complete construction ERP integration"
+      ]
+    },
+    "galleryPaths": []
   }
 ]
 /* cms:projects:end */;

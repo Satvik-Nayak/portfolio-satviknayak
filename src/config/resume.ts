@@ -104,6 +104,13 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
         "Implemented secure admin authentication, REST APIs, customer enquiry tracking, and CRUD operations using Cloudflare D1.",
         "Deployed a responsive bilingual website on Cloudflare Pages and validated backend functionality through 20 automated tests."
       ]
+    },
+    {
+      "title": "New item",
+      "technologies": "",
+      "liveDemoUrl": "",
+      "githubUrl": "",
+      "bullets": []
     }
   ],
   "educationEntries": [
