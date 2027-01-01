@@ -175,19 +175,25 @@ html.dark :is([class~="dark:bg-[#05070e]/80"], [class~="dark:bg-[#04060c]"], [cl
  .ats-sheet.ats-classic { font-size:12.5px; }
  .resume-print-hint { flex-basis:100%; }
 }
-@page { size:A4; margin:10mm 13mm; }
+@page { size:A4; margin:8mm 10mm; }
 @media print {
  html,body { background:#fff !important; color:#111 !important; margin:0 !important; padding:0 !important; min-height:auto !important; overflow:visible !important; }
  .resume-print-main, .resume-print-main .resume-area, .resume-print-main .resume-container { padding:0 !important; margin:0 !important; max-width:none !important; }
- .resume-print-main .ats-sheet { max-width:none; width:100%; padding:0; margin:0; border:0; border-radius:0; box-shadow:none; background:#fff; color:#111; font-size:9.7pt; line-height:1.22; }
- .resume-print-main .ats-sheet.ats-classic { font-size:10.4pt; line-height:1.13; }
- .resume-print-main .ats-document-header { margin-bottom:.8em; }
+ .resume-print-main .ats-sheet { max-width:none; width:100%; padding:0; margin:0; border:0; border-radius:0; box-shadow:none; background:#fff; color:#111; font-size:9.5pt; line-height:1.14; }
+ .resume-print-main .ats-sheet.ats-classic { font-size:10pt; line-height:1.10; }
+ .resume-print-main .ats-document-header { margin-bottom:.45em; }
+ .resume-print-main .ats-document-header p { line-height:1.18; }
+ .resume-print-main .ats-document-header h2 { margin-bottom:.15em; }
  .resume-print-main .ats-document-header h2 { font-size:19pt; }
- .resume-print-main .ats-sheet section { margin-top:.76em; }
+ .resume-print-main .ats-sheet section { margin-top:.48em; }
+ .resume-print-main .ats-sheet .ats-heading { margin-bottom:.1em; padding-bottom:.06em; }
+ .resume-print-main .ats-sheet h4 { line-height:1.1; }
+ .resume-print-main .ats-project-tech { line-height:1.1; }
+ .resume-print-main .ats-sheet ul { margin-top:.04em; }
  .resume-print-main .ats-sheet h3 { break-after:avoid; }
  .resume-print-main .ats-sheet h4 { break-after:avoid; }
  .resume-print-main .ats-sheet li { break-inside:avoid; }
- .resume-print-main .ats-entry { break-inside:auto; }
- .resume-print-main .ats-modern .ats-document-header { padding-bottom:.4em; }
+ .resume-print-main .ats-entry { break-inside:auto; margin:.06em 0 .11em; }
+ .resume-print-main .ats-modern .ats-document-header { padding-bottom:.22em; }
  .resume-print-main .ats-sheet { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 }
