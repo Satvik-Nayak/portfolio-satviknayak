@@ -106,11 +106,15 @@ export const resumeConfig: ResumeConfig = (/* cms:resumeConfig:start */
       ]
     },
     {
-      "title": "New item",
-      "technologies": "",
-      "liveDemoUrl": "",
-      "githubUrl": "",
-      "bullets": []
+      "title": "Jayadeva Construction – Full-Stack Business Management Website",
+      "technologies": "HTML5, CSS3, JavaScript, REST APIs, Cloudflare Workers, D1, GitHub Actions",
+      "liveDemoUrl": "https://satvik-nayak.github.io/jayadev-construction-website/",
+      "githubUrl": "https://github.com/Satvik-Nayak/jayadev-construction-website",
+      "bullets": [
+        "Developed a responsive construction business website featuring dynamic project listings, interactive interior galleries, and WhatsApp quotation enquiries.",
+        "Implemented administrator authentication, REST APIs, project management, and database-backed billing and quotation modules using Cloudflare Workers and D1.",
+        "Configured automated CI/CD deployment through GitHub Actions and GitHub Pages."
+      ]
     }
   ],
   "educationEntries": [
